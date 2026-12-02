@@ -146,6 +146,31 @@ nav button[aria-current=page]{color:var(--blue)}
 .mact{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .mact .btn,.mact a.btn{min-height:40px;padding:0 12px;font-size:14px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
 .rx-sep{border-top:1px solid var(--line);margin:16px 0 4px}
+.sc-top{display:flex;gap:12px;align-items:center}
+.sc-time{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;min-width:68px}
+.pill2{display:inline-block;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.pay-sub{background:#E3EEF9;color:#1F4E79}.pay-paid{background:#DDF3E8;color:#14573A}.pay-unpaid{background:#FBE0E0;color:#8B1A1A}
+.sc-wk{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.sc-wk b{flex:1;text-align:center;color:#fff}
+.sc-wk button{flex:0 0 48px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:22px}
+nav button[hidden]{display:none}
+.arow{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;margin-bottom:8px}
+.arow .nm{flex:1;font-weight:600}
+.arow small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.up{color:#14573A;font-weight:700}.down{color:#8B1A1A;font-weight:700}.flat{color:var(--mute);font-weight:700}
+.tmgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cbtn{position:relative;margin-left:auto;flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--chipb);background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center}
+.cbtn + .gbtn{margin-left:8px}
+.cbtn svg{width:22px;height:22px}
+.cb-n{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#D8402F;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.cb-n[hidden]{display:none}
+@media (max-width:400px){.top h1{font-size:19px}.top .total{font-size:13px}.gbtn{padding:0 9px;gap:4px}.gbtn svg{width:18px;height:18px}.cbtn{width:40px;height:40px}.cbtn + .gbtn{margin-left:6px}.brand{gap:10px}}
+.cg-top{display:flex;align-items:center;gap:14px}
+.cg-g{font-size:44px;font-weight:700;line-height:1;min-width:34px;text-align:center}
+.cg .banner{margin:10px 0}
+.gchips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.gchips button{min-height:52px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:20px;font-weight:700}
+.gchips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .set.lock{opacity:.45;border-style:dashed}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .gbtn{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:22px;border:1.5px solid var(--chipb);background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
@@ -409,7 +434,26 @@ input[readonly]{background:#F2F5F8;font-size:13px}
   <main><div id="gm-body"></div><input type="file" id="gm-file" accept="image/*" hidden></main>
 </section>
 
+<section id="v-coach" class="view" hidden>
+  <header class="top">
+    <div class="gm-head"><button type="button" class="gback" id="cg-back" aria-label="Назад">‹</button><div><h1>Оценка тренера</h1><div class="total num" id="cg-sub"></div></div></div>
+  </header>
+  <main><div id="cg-body"></div></main>
+</section>
+
+<section id="v-team" class="view" hidden>
+  <header class="top"><div class="brand"><button class="logo prof-open" type="button" aria-label="Профили"></button><div><h1>Спортсмены</h1><div class="total num" id="tm-sub"></div></div></div></header>
+  <main id="tm-body"></main>
+</section>
+
+<section id="v-sched" class="view" hidden>
+  <header class="top"><div class="brand"><button class="logo prof-open" type="button" aria-label="Профили"></button><div><h1>Расписание</h1><div class="total num" id="sc-sub"></div></div></div></header>
+  <main id="sc-body"></main>
+</section>
+
 <nav>
+  <button data-tab="team" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.4c1.9.8 3 2.7 3 5.6"/></svg>Спортсмены</button>
+  <button data-tab="sched" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="12" cy="15" r="2.2"/></svg>Расписание</button>
   <button data-tab="train" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg>Тренировки</button>
   <button data-tab="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-5 3 3 5-7"/></svg>Рекорды</button>
   <button data-tab="abs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M12 3v18M6 9h12M6 15h12"/></svg>Пресс</button>
@@ -452,6 +496,7 @@ function loadProfiles() {
 let PROF = loadProfiles();
 const CUR = PROF.list.find(x => x.id === PROF.cur) || PROF.list[0];
 const K = CUR.key;
+const IS_COACH = CUR.role === "coach", IS_PARENT = CUR.role === "parent", IS_TEAM = IS_COACH || IS_PARENT;
 let PAL = CUR.theme || {paper:"#6B3550", hdr:"#4A2237", accent:"#E9A9C2", blue:"#A02C5C", chipb:"#86586F", chipr:"#CDA3B7", soft:"#EBD0DC", ink:"#2B1020", mute:"#6E5563", line:"#E8D5DF", tint:"#EBDDE4"};
 function saveProfiles() { try { localStorage.setItem(PK, JSON.stringify(PROF)); } catch (e) {} }
 const $ = id => document.getElementById(id);
@@ -480,7 +525,7 @@ function renderProfileUI() {
 const sameColor = (a, b) => a.h === b.h && !!a.g === !!b.g;
 let pfDraft = null;
 function pfMenu() {
-  $("modal-body").innerHTML = `<h3 id="modal-t">Профили</h3><ul class="plain">${PROF.list.map(p => `<li><button class="pfrow${p.id === CUR.id ? " cur" : ""}" type="button" data-pf-switch="${esc(p.id)}"><span class="plg" style="background:${(p.theme || themeOf(p.color || {h:330})).hdr}">${logoHTML(p)}</span><span class="nm">${esc(p.name)}</span>${p.id === CUR.id ? "<small>текущий</small>" : ""}</button></li>`).join("")}</ul>
+  $("modal-body").innerHTML = `<h3 id="modal-t">Профили</h3><ul class="plain">${PROF.list.map(p => `<li><button class="pfrow${p.id === CUR.id ? " cur" : ""}" type="button" data-pf-switch="${esc(p.id)}"><span class="plg" style="background:${(p.theme || themeOf(p.color || {h:330})).hdr}">${logoHTML(p)}</span><span class="nm">${esc(p.name)}${p.role === "coach" ? " (тренер)" : p.role === "parent" ? " (родитель)" : ""}</span>${p.id === CUR.id ? "<small>текущий</small>" : ""}</button></li>`).join("")}</ul>
     <button class="btn primary" type="button" data-pf="new">＋ Новый профиль</button>
     <button class="btn" type="button" data-pf="edit">Изменить текущий профиль</button>
     <button class="btn" type="button" data-pf="export">Сохранить профиль в файл</button>
@@ -495,6 +540,7 @@ function pfEditor() {
   $("modal-body").innerHTML = `<h3 id="modal-t">${d.id ? "Профиль" : "Новый профиль"}</h3>
     <div class="pf-prev" style="background:${th.paper}"><div class="pf-hdr" style="background:${th.hdr}"><span class="plg" id="pf-prevlogo">${logoHTML({name:d.name, logo:d.logo})}</span><b id="pf-prevname">${esc(d.name || "Имя")}</b></div><div class="pf-btn" style="background:${th.accent};color:${th.ink}">Так будут выглядеть кнопки</div></div>
     <label for="pf-name">Имя</label><input type="text" id="pf-name" maxlength="20" value="${esc(d.name)}" placeholder="например: Сын">
+    <label>Тип профиля</label><div class="seg three" role="group" aria-label="Тип профиля" style="margin-bottom:0">${[["athlete", "Спортсмен"], ["coach", "Тренер"], ["parent", "Родитель"]].map(([k, l]) => `<button type="button" data-pf-role="${k}" class="${(d.role || "athlete") === k ? "sel" : ""}" aria-pressed="${(d.role || "athlete") === k}"><b style="font-size:15px">${l}</b></button>`).join("")}</div>
     <label>Цвет</label><div class="swatches" role="group" aria-label="Цвет">${COLORS.map(([n, c], i) => `<button type="button" class="sw${sameColor(c, d.color) ? " on" : ""}" data-pf-color="${i}" aria-label="${n}" aria-pressed="${sameColor(c, d.color)}" style="background:${themeOf(c).accent}"></button>`).join("")}<label class="sw custom" title="Свой цвет"><input type="color" id="pf-custom" value="${themeOf(d.color).accent}" aria-label="Свой цвет">＋</label></div>
     <label>Логотип</label><div class="logos" role="group" aria-label="Логотип">${LOGOS.map(t => lg(t, t)).join("")}${lg("letter", "Первая буква имени")}${d.logo.img ? lg("img", "Своё фото") : ""}<button type="button" class="lg" data-pf="photo" aria-label="Загрузить своё фото"><span class="plg" style="background:${th.hdr};color:#fff;font-size:12px;text-align:center;line-height:1.1">Своё фото</span></button></div>
     <input type="file" id="pf-file" accept="image/*" hidden>
@@ -513,7 +559,7 @@ function hexToColor(hex) {
 function pfSave() {
   const d = pfDraft, name = d.name.trim().slice(0, 20);
   if (!name) { toast("Введите имя профиля"); return; }
-  const prof = {id:d.id || "u" + Date.now().toString(36), name, noLegs:d.id ? !!(PROF.list.find(x => x.id === d.id) || {}).noLegs : true, color:d.color, theme:themeOf(d.color), logo:d.logo.t === "img" ? {t:"img", img:d.logo.img} : {t:d.logo.t}};
+  const prof = {id:d.id || "u" + Date.now().toString(36), name, role:d.role === "coach" || d.role === "parent" ? d.role : "athlete", noLegs:d.id ? !!(PROF.list.find(x => x.id === d.id) || {}).noLegs : true, color:d.color, theme:themeOf(d.color), logo:d.logo.t === "img" ? {t:"img", img:d.logo.img} : {t:d.logo.t}};
   if (d.id) { const i = PROF.list.findIndex(x => x.id === d.id); prof.key = PROF.list[i].key; PROF.list[i] = prof; }
   else { prof.key = "legs-tracker-" + prof.id; PROF.list.push(prof); PROF.cur = prof.id; }
   saveProfiles(); location.reload();
@@ -521,11 +567,12 @@ function pfSave() {
 $("modal-body").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.pfSwitch !== undefined) { if (b.dataset.pfSwitch === CUR.id) { closeModal(); return; } PROF.cur = b.dataset.pfSwitch; saveProfiles(); location.reload(); return; }
+  if (b.dataset.pfRole !== undefined) { pfDraft.role = b.dataset.pfRole; pfEditor(); return; }
   if (b.dataset.pfColor !== undefined) { pfDraft.color = Object.assign({}, COLORS[+b.dataset.pfColor][1]); pfEditor(); return; }
   if (b.dataset.pfLogo !== undefined) { pfDraft.logo = {t:b.dataset.pfLogo, img:pfDraft.logo.img}; pfEditor(); return; }
   const a = b.dataset.pf; if (!a) return;
-  if (a === "new") { pfDraft = {id:null, name:"", color:{h:330}, logo:{t:"bunny"}}; pfEditor(); }
-  else if (a === "edit") { pfDraft = {id:CUR.id, name:CUR.name, color:Object.assign({}, CUR.color), logo:Object.assign({}, CUR.logo)}; pfEditor(); }
+  if (a === "new") { pfDraft = {id:null, name:"", role:"athlete", color:{h:330}, logo:{t:"bunny"}}; pfEditor(); }
+  else if (a === "edit") { pfDraft = {id:CUR.id, name:CUR.name, role:CUR.role || "athlete", color:Object.assign({}, CUR.color), logo:Object.assign({}, CUR.logo)}; pfEditor(); }
   else if (a === "close" || a === "cancel") closeModal();
   else if (a === "photo") $("pf-file").click();
   else if (a === "export") exportProfile();
@@ -585,6 +632,18 @@ function fixAbs(o) {
   ["cd", "wk", "ex"].forEach(k => { if (!o.game[k] || typeof o.game[k] !== "object" || Array.isArray(o.game[k])) o.game[k] = {}; });
   ["coll", "custom"].forEach(k => { if (!Array.isArray(o.game[k])) o.game[k] = []; });
   o.game.init = !!o.game.init;
+  if (!o.team || typeof o.team !== "object" || Array.isArray(o.team)) o.team = {};
+  ["athletes", "sent", "reports"].forEach(k => { if (!Array.isArray(o.team[k])) o.team[k] = []; });
+  o.team.athletes = o.team.athletes.filter(a => a && typeof a.id === "string" && typeof a.name === "string");
+  if (!Array.isArray(o.assign)) o.assign = [];
+  o.assign = o.assign.filter(a => a && typeof a.id === "string" && Array.isArray(a.it));
+  if (!o.adone || typeof o.adone !== "object" || Array.isArray(o.adone)) o.adone = {};
+  if (!Array.isArray(o.sched)) o.sched = [];
+  o.sched = o.sched.filter(x => x && typeof x.id === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && /^\d{2}:\d{2}$/.test(x.t) && (x.pay === "sub" || x.pay === "extra"));
+  if (!o.coach || typeof o.coach !== "object" || Array.isArray(o.coach)) o.coach = {};
+  if (!Array.isArray(o.coach.items)) o.coach.items = [];
+  if (!o.coach.done || typeof o.coach.done !== "object" || Array.isArray(o.coach.done)) o.coach.done = {};
+  o.coach.items = o.coach.items.filter(e => e && typeof e.id === "string" && e.g >= 1 && e.g <= 5);
   migrateAbs(o);
   if (!Array.isArray(o.progs)) o.progs = [];
   o.progs = o.progs.filter(p => p && typeof p.id === "string" && typeof p.name === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.start) && p.weeks >= 1 && Array.isArray(p.days) && p.days.length && Array.isArray(p.ex) && p.ex.length && Array.isArray(p.vol) && Array.isArray(p.rest));
@@ -1286,16 +1345,22 @@ function autoFor(date) {
   return out;
 }
 const absOn = d => !!S.pabs[d];
-const pTotal = d => pList(d).reduce((a, x) => a + x.s, 0) + autoFor(d).reduce((a, o) => a + dayTotal(o.p, o.w), 0) + (absOn(d) ? aTotal() : 0);
-const pDay = d => pList(d).reduce((a, x) => a + pCount(d, x), 0) + autoFor(d).reduce((a, o) => a + dayCount(o.p, o.w, o.d), 0) + (absOn(d) ? aDay(d) : 0);
+function asgActive(a, d) { return a.f <= d && (!a.e || d <= a.e) && (!a.w || !a.w.length || a.w.indexOf(parseIso(d).getDay()) >= 0); }
+const asgFor = d => S.assign.filter(a => asgActive(a, d));
+const asgKey = (a, d, i, t) => a.id + "|" + d + "|" + i + "|" + t;
+const asgTotal = d => asgFor(d).reduce((n, a) => n + a.it.reduce((m, x) => m + x.s, 0), 0);
+const asgDone = d => asgFor(d).reduce((n, a) => n + a.it.reduce((m, x, i) => { let c = 0; for (let t = 0; t < x.s; t++) if (S.adone[asgKey(a, d, i, t)]) c++; return m + c; }, 0), 0);
+const pTotal = d => pList(d).reduce((a, x) => a + x.s, 0) + autoFor(d).reduce((a, o) => a + dayTotal(o.p, o.w), 0) + (absOn(d) ? aTotal() : 0) + asgTotal(d);
+const pDay = d => pList(d).reduce((a, x) => a + pCount(d, x), 0) + autoFor(d).reduce((a, o) => a + dayCount(o.p, o.w, o.d), 0) + (absOn(d) ? aDay(d) : 0) + asgDone(d);
 const unitSm = x => x.u === "сек" ? ' <small style="font-size:14px;font-weight:400">сек</small>' : "";
 const unitOpts = u => `<option value="раз"${u === "раз" ? " selected" : ""}>раз</option><option value="сек"${u === "сек" ? " selected" : ""}>сек</option>`;
 
 function renderPlan() {
   fillBlocksList();
+  if (IS_COACH) pTab = "lib";
   const today = iso(new Date()), isPlan = pTab === "plan";
   $("pl-seg").innerHTML = `<button data-pt="plan" class="${isPlan ? "sel" : ""}"><b>План</b></button><button data-pt="lib" class="${isPlan ? "" : "sel"}"><b>Справочник</b></button>`;
-  $("pl-strip").hidden = !isPlan;
+  $("pl-strip").hidden = !isPlan; $("pl-seg").hidden = IS_COACH;
   if (isPlan) {
     const tot = pTotal(pDate);
     $("pl-total").innerHTML = tot ? "подходов <b class='num'>" + pDay(pDate) + "</b> из " + tot : "";
@@ -1351,7 +1416,7 @@ function planBody() {
   }
   let h = `<div class="daterow"><button id="pl-prev" aria-label="Предыдущий день">‹</button><input type="date" id="pl-date" value="${pDate}" aria-label="Дата"><button id="pl-next" aria-label="Следующий день">›</button></div>`;
   const A = autoFor(pDate);
-  if (!L.length && !A.length && !absOn(pDate)) {
+  if (!L.length && !A.length && !absOn(pDate) && !asgFor(pDate).length) {
     return h + `<div class="restcard"><b>План на этот день пуст</b>Добавьте упражнения или целый блок из справочника.</div><div class="actions"><button class="btn primary wide" id="pl-pick-open">Добавить из справочника</button></div><div class="actions"><button class="btn wide" id="pl-share">Отправить план</button></div>`;
   }
   const tot = pTotal(pDate), all = tot > 0 && pDay(pDate) === tot, fut = isFutureDate(pDate);
@@ -1361,7 +1426,7 @@ function planBody() {
   L.forEach(x => { const bk = x.blk || ""; let g = groups.find(v => v.b === bk); if (!g) { g = {b:bk, items:[]}; groups.push(g); } g.items.push(x); });
   const order = blockNames(), pos = n => n ? (order.indexOf(n) >= 0 ? order.indexOf(n) : 998) : 999;
   groups.sort((x, y) => pos(x.b) - pos(y.b));
-  const heads = A.length > 0 || absOn(pDate) || groups.some(g => g.b);
+  const heads = A.length > 0 || absOn(pDate) || asgFor(pDate).length > 0 || groups.some(g => g.b);
   const manualCard = x => {
     const c = pCount(pDate, x), on = c === x.s;
     let sets = "";
@@ -1382,6 +1447,15 @@ function planBody() {
       }
       const tb = x.u === "сек" ? tmBtn(o.p.id + "|" + o.w + "|" + o.d + "|" + i).replace("data-tm=", "data-ptm=") : "";
       h += `<li><div class="ex${on ? " on" : ""}"><div class="ex-h"><span class="nm">${esc(x.n)}<small>${o.p.builtin ? ((i === 3 || i === 4) ? "на двух ногах, " : (WK[o.w][0] === 1 ? "на каждую ногу, " : "на двух ногах, ")) : ""}сделано ${c} из ${ns}</small></span><span class="vol">${ns}×${rp}${unitSm(x)}</span></div><div class="sets">${sets}${tb}</div></div></li>`;
+    });
+    h += `</ul>`;
+  });
+  asgFor(pDate).forEach(a => {
+    const tot = a.it.reduce((n, x) => n + x.s, 0); let dn = 0; a.it.forEach((x, i) => { for (let t = 0; t < x.s; t++) if (S.adone[asgKey(a, pDate, i, t)]) dn++; });
+    h += `<h3 class="bh2"><span>${esc(a.t)}</span><small>от тренера, ${dn} из ${tot}</small></h3><ul class="list">`;
+    a.it.forEach((x, i) => {
+      let c = 0, sets = ""; for (let t = 0; t < x.s; t++) { const on = !!S.adone[asgKey(a, pDate, i, t)]; if (on) c++; sets += `<button class="set${on ? " on" : ""}${fut && !on ? " lock" : ""}" data-pas="${a.id}|${i}|${t}" aria-pressed="${on}" aria-label="${esc(x.n)}, подход ${t + 1} из ${x.s}">${t + 1}</button>`; }
+      h += `<li><div class="ex${c === x.s ? " on" : ""}"><div class="ex-h"><span class="nm">${esc(x.n)}<small>сделано ${c} из ${x.s}</small></span><span class="vol">${x.s}×${x.r}${unitSm(x)}</span></div><div class="sets">${sets}${x.u === "сек" ? tmBtn(a.id + "|" + i).replace("data-tm=", "data-pastm=") : ""}</div></div></li>`;
     });
     h += `</ul>`;
   });
@@ -1454,6 +1528,16 @@ $("pl-body").addEventListener("click", e => {
     if (isFutureDate(pDate)) { lockToast(); return; }
     openTimer({name:x.n, secs:x.r, keys:Array.from({length:x.s}, (_, i) => akey(pDate, x.id, i)), store:S.abs.done, after:renderPlan}); return;
   }
+  if (t.dataset.pas) {
+    const q = t.dataset.pas.split("|"), a = S.assign.find(v => v.id === q[0]); if (!a) return;
+    const k = asgKey(a, pDate, +q[1], +q[2]); if (S.adone[k]) delete S.adone[k]; else { if (isFutureDate(pDate)) { lockToast(); return; } S.adone[k] = 1; }
+    save(); renderPlan(); return;
+  }
+  if (t.dataset.pastm) {
+    const q = t.dataset.pastm.split("|"), a = S.assign.find(v => v.id === q[0]); if (!a) return;
+    if (isFutureDate(pDate)) { lockToast(); return; }
+    const i = +q[1], x = a.it[i]; openTimer({name:x.n, secs:x.r, keys:Array.from({length:x.s}, (_, t) => asgKey(a, pDate, i, t)), store:S.adone, after:renderPlan}); return;
+  }
   if (t.dataset.ps) {
     const q = t.dataset.ps.split("|"), pr = progs().find(v => v.id === q[0]); if (!pr) return;
     const k = pk(pr, +q[1], +q[2], +q[3], +q[4]); if (S.done[k]) delete S.done[k]; else { if (isFutureDate(pDate)) { lockToast(); return; } S.done[k] = 1; }
@@ -1515,6 +1599,7 @@ $("pl-body").addEventListener("click", e => {
     pList(pDate).forEach(x => { for (let i = 0; i < x.s; i++) { const k = pkey(pDate, x.id, i); if (all) delete S.pdone[k]; else S.pdone[k] = 1; } });
     autoFor(pDate).forEach(o => o.p.ex.forEach((_, i) => { for (let t = 0; t < setsOf(o.p, o.w, i); t++) { const k = pk(o.p, o.w, o.d, i, t); if (all) delete S.done[k]; else S.done[k] = 1; } }));
     if (absOn(pDate)) absList().forEach(x => { for (let t = 0; t < x.s; t++) { const k = akey(pDate, x.id, t); if (all) delete S.abs.done[k]; else S.abs.done[k] = 1; } });
+    asgFor(pDate).forEach(a => a.it.forEach((x, i) => { for (let t = 0; t < x.s; t++) { const k = asgKey(a, pDate, i, t); if (all) delete S.adone[k]; else S.adone[k] = 1; } }));
     save(); renderPlan(); return;
   }
   if (t.dataset.add) {
@@ -1669,14 +1754,35 @@ function applyIncoming(mode) {
 $("modal-body").addEventListener("click", e => {
   const id = e.target.id;
   if (id && id.indexOf("tm-") === 0 && tm) { tmClick(id); return; }
-  if (id === "cp-add") applyProg("add"); else if (id === "cp-upd") applyProg("upd"); else if (id === "cp-copy") applyProg("copy"); else if (id === "cp-cancel") closeModal();
+  if (id === "as-ok") applyAssign(); else if (id === "as-cancel") { closeModal(); aIncoming = null; }
+  else if (id === "rp-ok") applyReport(); else if (id === "rp-cancel") { closeModal(); rIncoming = null; }
+  else if (id === "gr-ok") applyGrade(); else if (id === "gr-cancel") { closeModal(); gIncoming = null; }
+  else if (id === "cp-add") applyProg("add"); else if (id === "cp-upd") applyProg("upd"); else if (id === "cp-copy") applyProg("copy"); else if (id === "cp-cancel") closeModal();
   else if (id === "im-add") applyIncoming("add"); else if (id === "im-rep") applyIncoming("replace"); else if (id === "im-cancel") closeModal();
 });
-function readIncoming() {
-  const m = location.hash.match(/^#([pc])=([A-Za-z0-9_-]+)$/); if (!m) return;
+const bytesToB64u = u8 => { let bin = ""; u8.forEach(b => bin += String.fromCharCode(b)); return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const b64uToBytes = t => { t = t.replace(/-/g, "+").replace(/_/g, "/"); while (t.length % 4) t += "="; return Uint8Array.from(atob(t), c => c.charCodeAt(0)); };
+async function gzText(str) { const cs = new CompressionStream("gzip"), w = cs.writable.getWriter(); w.write(new TextEncoder().encode(str)); w.close(); return bytesToB64u(new Uint8Array(await new Response(cs.readable).arrayBuffer())); }
+async function ungzText(t) { const ds = new DecompressionStream("gzip"), w = ds.writable.getWriter(); w.write(b64uToBytes(t)); w.close(); return await new Response(ds.readable).text(); }
+// ссылка для отправки: сжатая, если браузер умеет, иначе обычная
+async function packLink(o) {
+  const base = location.origin + location.pathname;
+  if (window.CompressionStream) { try { return base + "#z=" + await gzText(JSON.stringify(o)); } catch (e) {} }
+  return base + "#" + o.k + "=" + b64e(o);
+}
+let aIncoming = null, rIncoming = null;
+async function readIncoming() {
+  const m = location.hash.match(/^#([pcgarz])=([A-Za-z0-9_-]+)$/); if (!m) return;
   history.replaceState(null, "", location.pathname + location.search);
-  try { if (m[1] === "p") incoming = validatePack(b64d(m[2])); else incomingProg = validateProg(b64d(m[2])); } catch (e) { toast("Ссылка повреждена или неполная"); return; }
-  if (m[1] === "p") showIncoming(); else showIncomingProg();
+  try {
+    const o = m[1] === "z" ? JSON.parse(await ungzText(m[2])) : b64d(m[2]), k = m[1] === "z" ? o.k : m[1];
+    if (k === "p") { incoming = validatePack(o); showIncoming(); }
+    else if (k === "c") { incomingProg = validateProg(o); showIncomingProg(); }
+    else if (k === "g") { gIncoming = validateGrade(o); showIncomingGrade(); }
+    else if (k === "a") { aIncoming = validateAssign(o); showIncomingAssign(); }
+    else if (k === "r") { rIncoming = validateReport(o); showIncomingReport(); }
+    else throw 0;
+  } catch (e) { toast("Ссылка повреждена или неполная"); }
 }
 function copyText(text) {
   const ok = () => toast("Ссылка скопирована");
@@ -2102,14 +2208,42 @@ function gameSweep() {
   });
   G.init = true;
   const gm = weekMon(today), gw = gameWeek(gm), gs = gameState(gm);
-  gw.got = Math.max(gw.got, Math.min(gw.n, gs.earned)); if (gw.got > 0) gw.lock = true;
+  S.coach.items.forEach(e => { if (e.pen && !e.done && e.lost === null && e.wk !== gm) e.wk = gm; });
+  grantPieces(gm, gw, Math.min(gw.n, gs.earned + gw.bonus));
   Object.keys(G.cd).forEach(k => { if (k < shiftIso(today, -70)) delete G.cd[k]; });
+}
+// выдаёт новые детали; если есть оценка ниже 4 без забранной детали, очередная деталь удерживается
+function grantPieces(mon, w, target) {
+  if (target <= w.got) { if (w.got > 0) w.lock = true; return; }
+  const order = shuffleOrder(w.n, w.seed);
+  for (let k = w.got; k < target; k++) {
+    const piece = order[k], e = S.coach.items.find(x => x.pen && !x.done && x.lost === null && x.wk === mon);
+    if (e) e.lost = piece; else { w.have.push(piece); w.fresh.push(piece); }
+  }
+  w.got = target; if (w.got > 0) w.lock = true;
+}
+// оценка ниже 4: забираем деталь (сначала из лотка, потом с поля)
+function applyPenalty(e) {
+  const w = gameWeek(e.wk), placed = new Set(w.placed), free = w.have.filter(i => !placed.has(i));
+  let idx = null;
+  if (free.length) idx = free[free.length - 1]; else if (w.placed.length) idx = w.placed.pop();
+  if (idx !== null) { w.have.splice(w.have.indexOf(idx), 1); const f = w.fresh.indexOf(idx); if (f >= 0) w.fresh.splice(f, 1); }
+  e.lost = idx;
+}
+// доп. занятие выполнено: деталь возвращается в лоток
+function restorePiece(e) {
+  const cur = weekMon(iso(new Date())), w = gameWeek(cur);
+  if (e.lost !== null) {
+    if (e.wk === cur) { if (w.have.indexOf(e.lost) < 0) { w.have.push(e.lost); w.fresh.push(e.lost); } } else w.bonus++;
+  }
+  e.lost = null;
 }
 function dayItems(d) {
   const out = [];
   pList(d).forEach(x => out.push({n:x.n, s:x.s, r:x.r, u:x.u}));
   autoFor(d).forEach(o => o.p.ex.forEach((x, i) => { const v = pVol(o.p, o.w, i); if (v[0] > 0) out.push({n:x.n, s:v[0], r:v[1], u:x.u}); }));
   if (absOn(d)) absList().forEach(x => out.push({n:x.n, s:x.s, r:x.r, u:x.u}));
+  asgFor(d).forEach(a => a.it.forEach(x => out.push({n:x.n, s:x.s, r:x.r, u:x.u})));
   return out;
 }
 function calcN(mon) {
@@ -2126,6 +2260,9 @@ function gameWeek(mon) {
   if (!Array.isArray(w.placed)) w.placed = [];
   if (typeof w.got !== "number") w.got = 0;
   if (typeof w.miss !== "number") w.miss = 0;
+  if (!Array.isArray(w.have)) w.have = shuffleOrder(w.n, w.seed).slice(0, w.got);
+  if (!Array.isArray(w.fresh)) w.fresh = [];
+  if (typeof w.bonus !== "number") w.bonus = 0;
   if (!w.lock && mon === weekMon(iso(new Date()))) w.n = calcN(mon);
   return w;
 }
@@ -2153,7 +2290,8 @@ function gameState(mon) {
   return st;
 }
 function updateGameBadge() {
-  const w = gameWeek(weekMon(iso(new Date()))), free = Math.max(0, w.got - w.placed.length);
+  const w = gameWeek(weekMon(iso(new Date()))), free = Math.max(0, w.have.length - w.placed.length);
+  document.querySelectorAll(".cb-n").forEach(el => { const n = S.coach.items.filter(e => e.pen && !e.done).length; el.textContent = n || ""; el.hidden = !n; });
   document.querySelectorAll(".gb-t").forEach(el => { el.textContent = w.placed.length + "/" + w.n; });
   document.querySelectorAll(".gbtn").forEach(g => g.classList.toggle("new", free > 0));
 }
@@ -2240,19 +2378,19 @@ function paintBoard() {
   const g = board.querySelector(".ghost"); if (g) { const dpr = window.devicePixelRatio || 1; g.width = W * dpr; g.height = H * dpr; g.style.width = "100%"; g.style.height = "100%"; g.getContext("2d").drawImage(img, 0, 0, g.width, g.height); }
   board.querySelectorAll(".cell.done").forEach(el => { const r = rects[+el.dataset.i], cv = sliceCanvas(img, r, Math.round((r.x1 - r.x0) * W), Math.round((r.y1 - r.y0) * H)); cv.style.width = "100%"; cv.style.height = "100%"; el.appendChild(cv); });
   tray.innerHTML = "";
-  const avail = order.slice(0, w.got).filter(i => !placed.has(i));
+  const avail = w.have.filter(i => !placed.has(i));
   avail.forEach((i, k) => {
     const r = rects[i], pw = (r.x1 - r.x0) * W, ph = (r.y1 - r.y0) * H, sc = Math.min(1, 104 / Math.max(pw, ph)), el = sliceCanvas(img, r, Math.round(pw * sc), Math.round(ph * sc));
-    el.className = "tp" + (gmSel === i ? " sel" : "") + (k >= (w.seen || 0) ? " new" : ""); el.dataset.i = i; el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", "Деталь " + (k + 1) + ", нажмите и выберите место");
+    el.className = "tp" + (gmSel === i ? " sel" : "") + (w.fresh.indexOf(i) >= 0 ? " new" : ""); el.dataset.i = i; el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", "Деталь " + (k + 1) + ", нажмите и выберите место");
     tray.appendChild(el);
   });
   if (!avail.length) tray.innerHTML = `<span class="note" style="margin:auto">${done ? "Все детали на месте." : "Новых деталей пока нет. Выполняйте план и достигайте целей, и они появятся здесь."}</span>`;
-  w.seen = w.got; tray.hidden = false;
+  w.fresh = []; tray.hidden = false;
 }
 function updateGmText() {
-  const c = gmCtx; if (!c) return; const {w} = c, done = w.placed.length >= w.n, cur = allPaint().find(v => v.id === w.pid) || PAINTINGS[0], free = w.got - w.placed.length;
+  const c = gmCtx; if (!c) return; const {w} = c, done = w.placed.length >= w.n, cur = allPaint().find(v => v.id === w.pid) || PAINTINGS[0], free = w.have.length - w.placed.length;
   $("gm-stat").textContent = "Расставлено " + w.placed.length + " из " + w.n + ", ошибок " + w.miss;
-  $("gm-sub").textContent = fmt(parseIso(c.mon)) + " – " + fmt(parseIso(shiftIso(c.mon, 6))) + ", получено " + w.got + " из " + w.n;
+  $("gm-sub").textContent = fmt(parseIso(c.mon)) + " – " + fmt(parseIso(shiftIso(c.mon, 6))) + ", получено " + w.have.length + " из " + w.n;
   $("gm-trayh").textContent = "Детали (" + Math.max(0, free) + ")";
   $("gm-cap").innerHTML = (gmMsg ? `<span style="color:#8B1A1A">${esc(gmMsg)}</span><br>` : "") + (done ? `<b>${esc(cur.t)}</b><br>${esc(cur.a)}${cur.y ? ", " + esc(cur.y) : ""}${cur.custom ? "" : "<br>Государственная Третьяковская галерея"}<br><b style="color:#14573A">Картина собрана!</b>` : `Перетащите деталь на её место или нажмите на деталь, а затем на место на поле. Что за картина, станет ясно, когда пазл будет собран.`);
   const nb = $("gm-next"); if (nb) nb.disabled = done;
@@ -2306,15 +2444,17 @@ async function renderGame() {
   if (gmBusy) return; gmBusy = true;
   try {
     const today = iso(new Date()), mon = weekMon(today), w = gameWeek(mon), st = gameState(mon);
-    w.got = Math.max(w.got, Math.min(w.n, st.earned)); if (w.got > 0) w.lock = true;
+    grantPieces(mon, w, Math.min(w.n, st.earned + w.bonus));
     const done = w.placed.length >= w.n;
     if (done && !S.game.coll.some(c => c.wk === mon)) S.game.coll.push({wk:mon, pid:w.pid});
-    $("gm-sub").textContent = fmt(parseIso(mon)) + " – " + fmt(parseIso(shiftIso(mon, 6))) + ", получено " + w.got + " из " + w.n;
+    $("gm-sub").textContent = fmt(parseIso(mon)) + " – " + fmt(parseIso(shiftIso(mon, 6))) + ", получено " + w.have.length + " из " + w.n;
     if (gmColl) { await renderColl(); return; }
     let h = `<div class="card"><div class="board" id="gm-board" role="group" aria-label="Поле пазла"></div>
       <div class="gm-tools"><span class="note" style="margin:0" id="gm-stat"></span><button class="btn" id="gm-hint" type="button" style="min-height:40px;padding:0 12px">Подсказка: ${S.game.hint === false ? "выкл" : "вкл"}</button></div>
       <h3 style="margin:12px 0 0" id="gm-trayh">Детали</h3><div class="tray" id="gm-tray"></div>
       <div class="gmcap" id="gm-cap">Загружаю картину…</div></div>`;
+    const pens = S.coach.items.filter(e => e.pen && !e.done);
+    if (pens.length) h += `<div class="card" style="border-color:#B3261E"><h3 style="color:#8B1A1A">Деталь забрана тренером</h3><p class="note" style="margin-top:0">Оценок ниже 4 без выполненного доп. занятия: ${pens.length}. Выполните доп. занятие, и деталь вернётся.</p><button class="btn primary" type="button" id="gm-coach">Открыть оценки тренера</button></div>`;
     h += `<div class="card"><h3>Как получить детали</h3>
       <p class="note" style="margin-top:0">Каждую неделю новая картина Третьяковской галереи. Детали появляются в лотке: +1 за день, когда план выполнен в этот же день, и +1 за каждую цель, достигнутую больше чем на 60% на этой неделе. В субботу и воскресенье пропущенные дни можно наверстать дополнительными упражнениями. Деталь нужно поставить на своё место на поле.</p>
       <div class="gday">${st.days.map((d, i) => `<div class="${d.state}${d.d === today ? " today" : ""}" title="${isoRu(d.d)}">${DNS[i]}<b>${d.state === "ok" ? "✓" : d.state === "missed" ? "✕" : d.state === "none" ? "·" : "•"}</b></div>`).join("")}</div>
@@ -2368,6 +2508,7 @@ $("gm-body").addEventListener("click", e => {
     if (w.placed.length && !confirm("Новая картина сбросит расставленные детали, они вернутся в лоток. Продолжить?")) return;
     w.placed = []; w.seen = 0; gmSel = null; w.pid = l[(i + 1) % l.length].id; save(); renderGame(); return;
   }
+  if (t.id === "gm-coach") { showCoach(); return; }
   if (t.id === "gm-photo") { $("gm-file").click(); return; }
   if (t.id === "gm-coll") { gmColl = true; renderGame(); return; }
   if (t.id === "gm-collback") { gmColl = false; renderGame(); }
@@ -2380,11 +2521,558 @@ $("gm-file").addEventListener("change", async () => {
   } catch (e) { toast("Не удалось открыть это фото"); }
   $("gm-file").value = "";
 });
+/* ---------- Оценка тренера ---------- */
+let cgOpen = false, gDraft = null, gIncoming = null;
+const gColor = g => g >= 5 ? "#14573A" : g >= 4 ? "#2A7A4F" : g >= 3 ? "#B26A00" : "#8B1A1A";
+function newGDraft() { return {id:"g" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date:iso(new Date()), g:0, note:"", from:IS_TEAM ? CUR.name : "", title:"Доп. занятие от тренера", items:[]}; }
+function gradeLink(d) {
+  const o = {v:1, k:"g", i:d.id, d:d.date, g:d.g, t:d.note, c:d.from};
+  if (d.g < 4) o.x = {t:d.title || "Доп. занятие от тренера", it:d.items.map(x => [x.n, x.s, x.r, x.u])};
+  return location.origin + location.pathname + "#g=" + b64e(o);
+}
+function validateGrade(o) {
+  if (!o || o.v !== 1 || o.k !== "g") throw 0;
+  const g = Math.round(+o.g), date = String(o.d), id = String(o.i || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 24);
+  if (!(g >= 1 && g <= 5) || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !id) throw 0;
+  const out = {id, g, date, note:String(o.t || "").trim().slice(0, 300), from:String(o.c || "").trim().slice(0, 30), x:null};
+  if (g < 4) {
+    const x = o.x || {}, it = (Array.isArray(x.it) ? x.it : []).slice(0, 20).map(e => {
+      if (!Array.isArray(e)) throw 0;
+      const n = String(e[0]).trim().slice(0, 60), s = Math.round(+e[1]), r = Math.round(+e[2]);
+      if (!n || !(s >= 1 && s <= 20) || !(r >= 1 && r <= 99999)) throw 0;
+      return {n, s, r, u:e[3] === "сек" ? "сек" : "раз"};
+    });
+    out.x = {t:String(x.t || "Доп. занятие от тренера").trim().slice(0, 60) || "Доп. занятие от тренера", it};
+  }
+  return out;
+}
+// принимает оценку: при оценке ниже 4 забирает деталь пазла и создаёт доп. занятие
+function receiveGrade(o) {
+  if (S.coach.items.some(e => e.id === o.id)) return null;
+  const today = iso(new Date());
+  const e = {id:o.id, date:o.date, g:o.g, note:o.note, from:o.from, wk:weekMon(today), at:today, pen:o.g < 4, done:false, lost:null, x:null};
+  if (e.pen) {
+    let it = o.x.it.slice(); if (!it.length) it = dayItems(o.date).slice(0, 12);
+    if (!it.length) it = [{n:"Задание тренера выполнено", s:1, r:1, u:"раз"}];
+    e.x = {t:o.x.t, it};
+  }
+  S.coach.items.unshift(e); if (e.pen) applyPenalty(e); save();
+  return e;
+}
+function showIncomingGrade() {
+  const o = gIncoming, seen = S.coach.items.some(e => e.id === o.id);
+  $("modal-body").innerHTML = `<h3 id="modal-t">Оценка тренера</h3>
+    <p style="margin:0"><span style="font-size:40px;font-weight:700;color:${gColor(o.g)}">${o.g}</span> за занятие ${isoRu(o.date)}</p>
+    ${o.from ? `<p class="note" style="margin:4px 0 0">От: ${esc(o.from)}</p>` : ""}${o.note ? `<p>${esc(o.note)}</p>` : ""}
+    ${o.g < 4 ? `<p class="note" style="color:#8B1A1A">Оценка ниже 4: одна деталь пазла будет забрана, появится доп. занятие «${esc(o.x.t)}». Когда вы его выполните, деталь вернётся.</p>` : `<p class="note">Отличная работа, пазл остаётся как есть.</p>`}
+    ${seen ? `<p class="note">Эта оценка уже получена.</p>` : `<button class="btn primary" id="gr-ok">Принять оценку</button>`}
+    <button class="btn" id="gr-cancel">${seen ? "Закрыть" : "Отмена"}</button>`;
+  $("modal").classList.add("show");
+}
+function applyGrade() {
+  const o = gIncoming; if (!o) return; closeModal();
+  const e = receiveGrade(o); gIncoming = null;
+  showCoach(); toast(e && e.pen ? "Оценка " + e.g + ": деталь пазла забрана, выполните доп. занятие" : "Оценка получена");
+}
+const allSetsDone = e => e.x.it.every((it, i) => { for (let t = 0; t < it.s; t++) if (!S.coach.done[e.id + "|" + i + "|" + t]) return false; return true; });
+
+function composerHtml() {
+  const d = gDraft;
+  let h = `<div class="card"><h3>Поставить оценку${IS_TEAM && athleteOf(teamAid) ? ": " + esc(athleteOf(teamAid).name) : ""}</h3>
+    <label for="cg-date" style="margin-top:0">Дата занятия</label><input type="date" id="cg-date" value="${esc(d.date)}" max="${iso(new Date())}">
+    <label>Оценка</label><div class="gchips" role="group" aria-label="Оценка">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-gg="${n}" aria-pressed="${d.g === n}">${n}</button>`).join("")}</div>
+    <label for="cg-note">Комментарий (необязательно)</label><input type="text" id="cg-note" maxlength="300" value="${esc(d.note)}" placeholder="например: техника хорошая, но не хватило темпа">
+    <label for="cg-from">От кого</label><input type="text" id="cg-from" maxlength="30" value="${esc(d.from)}" placeholder="Тренер">`;
+  if (d.g && d.g < 4) {
+    h += `<div class="rx-sep"></div><p class="note" style="margin-top:0;color:#8B1A1A">Оценка ниже 4: у получателя заберётся одна деталь пазла, пока он не выполнит доп. занятие. Если упражнения не указать, возьмутся упражнения того дня или одно общее задание.</p>
+      <label for="cg-title" style="margin-top:0">Название доп. занятия</label><input type="text" id="cg-title" maxlength="60" value="${esc(d.title)}">`;
+    d.items.forEach((x, i) => {
+      h += `<div class="sub"><div class="ed-top"><div><label>Упражнение</label><input type="text" maxlength="60" value="${esc(x.n)}" data-gi="${i}" data-f="n"></div><button class="del" type="button" data-gdel="${i}" aria-label="Убрать упражнение">✕</button></div>
+        <div class="ed-row"><div><label>Подходов</label><input type="number" inputmode="numeric" min="1" max="20" value="${x.s}" data-gi="${i}" data-f="s"></div><div><label>Повторов</label><input type="number" inputmode="numeric" min="1" value="${x.r}" data-gi="${i}" data-f="r"></div><div><label>Единица</label><select data-gi="${i}" data-f="u">${unitOpts(x.u)}</select></div></div></div>`;
+    });
+    h += `${S.lib.length ? `<label for="cg-lib">Добавить из справочника</label><select id="cg-lib"><option value="">Выберите упражнение…</option>${S.lib.map(x => `<option value="${x.id}">${esc(x.n)} (${x.s}×${x.r})</option>`).join("")}</select>` : ""}
+      <div class="actions"><button class="btn wide" type="button" id="cg-addown">＋ Своё упражнение</button></div>`;
+  }
+  h += `<div class="actions"><button class="btn primary wide" type="button" id="cg-send">Отправить</button><button class="btn wide" type="button" id="cg-copy">Скопировать ссылку</button></div>
+    <div class="actions">${IS_TEAM ? "" : `<button class="btn wide" type="button" id="cg-self">Записать в этот профиль</button>`}<button class="btn wide" type="button" id="cg-close">Закрыть</button></div>
+    <p class="note">«Отправить» создаёт ссылку: откройте её на телефоне получателя в этом приложении, и оценка появится в разделе «Оценка тренера».</p></div>`;
+  return h;
+}
+function gradeCard(e) {
+  let h = `<li class="card cg"><div class="cg-top"><span class="cg-g" style="color:${gColor(e.g)}">${e.g}</span><div><b>${isoRu(e.date)}</b><div class="note" style="margin:0">${esc(e.from || "Тренер")}</div></div></div>${e.note ? `<p style="margin:8px 0 0">${esc(e.note)}</p>` : ""}`;
+  if (e.pen && e.done) h += `<p class="banner">Доп. занятие выполнено, деталь пазла вернулась</p>`;
+  else if (e.pen) {
+    h += `<p class="banner" style="background:#FBE0E0;color:#8B1A1A">Оценка ниже 4: деталь пазла забрана. Выполните доп. занятие, и деталь вернётся.</p><h3 style="margin:0 0 8px;font-size:17px">${esc(e.x.t)}</h3><ul class="list">`;
+    e.x.it.forEach((it, i) => {
+      let sets = ""; for (let t = 0; t < it.s; t++) { const k = e.id + "|" + i + "|" + t, on = !!S.coach.done[k]; sets += `<button class="set${on ? " on" : ""}" data-cx="${k}" aria-pressed="${on}" aria-label="${esc(it.n)}, подход ${t + 1} из ${it.s}">${t + 1}</button>`; }
+      h += `<li><div class="ex"><div class="ex-h"><span class="nm">${esc(it.n)}</span><span class="vol">${it.s}×${it.r}${unitSm(it)}</span></div><div class="sets">${sets}</div></div></li>`;
+    });
+    h += `</ul>`;
+  } else h += `<p class="note" style="margin:6px 0 0">Хорошая оценка, деталь пазла на месте.</p>`;
+  return h + `</li>`;
+}
+let cgTab = "grades", rpPeriod = "week", rpFrom = "", rpTo = "";
+function renderCoach() {
+  const items = S.coach.items, act = items.filter(e => e.pen && !e.done).length, last = items.slice(0, 10);
+  $("cg-sub").textContent = items.length ? "оценок " + items.length + ", доп. занятий " + act : "";
+  let h = `<div class="seg two" style="margin-bottom:12px"><button data-cgtab="grades" class="${cgTab === "grades" ? "sel" : ""}"><b style="font-size:15px">Оценки и задания</b></button><button data-cgtab="report" class="${cgTab === "report" ? "sel" : ""}"><b style="font-size:15px">Отчёт тренеру</b></button></div>`;
+  if (cgTab === "report") { $("cg-body").innerHTML = h + reportHtml(); return; }
+  h += cgOpen ? composerHtml() : `<div class="actions" style="margin-top:0"><button class="btn primary wide" id="cg-new">Поставить оценку</button></div>`;
+  if (S.assign.length) h += `<div class="card"><h3>Задания</h3><ul class="plain">${S.assign.map(a => `<li class="pickrow"><span class="nm">${esc(a.t)}<small>${esc(asgSched(a))}, упражнений: ${a.it.length}</small></span><button class="btn danger" type="button" data-adel="${a.id}" aria-label="Убрать задание">✕</button></li>`).join("")}</ul><p class="note">Задания появляются в плане в свои дни.</p></div>`;
+  if (items.length) h += `<div class="card"><h3>Сводка</h3><p style="margin:0">Средняя оценка за последние ${last.length}: <b>${(last.reduce((x, e) => x + e.g, 0) / last.length).toFixed(1).replace(".", ",")}</b></p>${act ? `<p class="note" style="color:#8B1A1A;margin:6px 0 0">Невыполненных доп. занятий: ${act}</p>` : ""}</div>`;
+  h += items.length ? `<ul class="plain">${items.map(gradeCard).join("")}</ul>` : `<div class="restcard"><b>Оценок пока нет</b>Когда тренер или вы пришлёте оценку, она появится здесь.</div>`;
+  $("cg-body").innerHTML = h;
+}
+function showCoach() {
+  document.querySelectorAll(".view").forEach(v => { v.hidden = true; });
+  $("v-coach").hidden = false; document.querySelectorAll("nav button").forEach(x => x.removeAttribute("aria-current"));
+  cgOpen = false; gDraft = null; window.scrollTo(0, 0); renderCoach();
+}
+$("cg-back").addEventListener("click", () => { const b = document.querySelector('nav button[data-tab="' + gmPrevTab + '"]'); if (b) b.click(); });
+function draftOk() {
+  const d = gDraft;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) { toast("Выберите дату занятия"); return false; }
+  if (isFutureDate(d.date)) { toast("Дата занятия не может быть в будущем"); return false; }
+  if (!(d.g >= 1 && d.g <= 5)) { toast("Выберите оценку от 1 до 5"); return false; }
+  if (d.g < 4) for (const x of d.items) { const s = Math.round(+x.s), r = Math.round(+x.r); if (!String(x.n).trim() || !(s >= 1 && s <= 20) || !(r >= 1)) { toast("Проверьте упражнения доп. занятия"); return false; } x.s = s; x.r = r; }
+  return true;
+}
+function cgInput(e) {
+  const el = e.target; if (!gDraft) return;
+  if (el.id === "cg-date") gDraft.date = el.value; else if (el.id === "cg-note") gDraft.note = el.value; else if (el.id === "cg-from") gDraft.from = el.value; else if (el.id === "cg-title") gDraft.title = el.value;
+  else if (el.dataset.gi !== undefined && gDraft.items[+el.dataset.gi]) gDraft.items[+el.dataset.gi][el.dataset.f] = el.value;
+}
+function cgChange(e) {
+  const el = e.target;
+  if (el.id === "rp-f" || el.id === "rp-t") { if (el.id === "rp-f") rpFrom = el.value; else rpTo = el.value; if (rpFrom && rpTo && rpTo < rpFrom) { if (el.id === "rp-f") rpTo = rpFrom; else rpFrom = rpTo; } renderCoach(); return; }
+  if (!gDraft) return;
+  if (el.id === "cg-lib" && el.value) { const x = S.lib.find(v => v.id === +el.value); if (x) { gDraft.items.push({n:x.n, s:x.s, r:x.r, u:x.u}); cgRefresh(); } }
+  else if (el.dataset.gi !== undefined && el.dataset.f === "u" && gDraft.items[+el.dataset.gi]) gDraft.items[+el.dataset.gi].u = el.value;
+}
+async function cgClick(e) {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.adel) { const a = S.assign.find(v => v.id === t.dataset.adel); if (a && confirm("Убрать задание «" + a.t + "» из плана?")) { S.assign = S.assign.filter(v => v.id !== a.id); save(); renderCoach(); } return; }
+  if (t.dataset.cgtab) { cgTab = t.dataset.cgtab; renderCoach(); return; }
+  if (t.dataset.rp) { rpPeriod = t.dataset.rp; if (rpPeriod === "custom" && !rpFrom) { rpTo = iso(new Date()); rpFrom = shiftIso(rpTo, -6); } renderCoach(); return; }
+  if (t.dataset.rpa) { sendReport(t.dataset.rpa); return; }
+  if (t.dataset.cx) {
+    const k = t.dataset.cx, id = k.split("|")[0], en = S.coach.items.find(x => x.id === id); if (!en || en.done) return;
+    if (S.coach.done[k]) delete S.coach.done[k]; else S.coach.done[k] = 1;
+    if (allSetsDone(en)) { en.done = true; en.doneAt = iso(new Date()); restorePiece(en); save(); renderCoach(); toast("Доп. занятие выполнено: деталь пазла вернулась"); return; }
+    save(); renderCoach(); return;
+  }
+  if (t.id === "cg-new") { cgOpen = true; gDraft = newGDraft(); renderCoach(); return; }
+  if (t.id === "cg-close") { cgOpen = false; gDraft = null; if (IS_TEAM) { teamMode = "athlete"; renderTeam(); } else renderCoach(); return; }
+  if (!gDraft) return;
+  if (t.dataset.gg) { gDraft.g = +t.dataset.gg; cgRefresh(); return; }
+  if (t.dataset.gdel !== undefined) { gDraft.items.splice(+t.dataset.gdel, 1); cgRefresh(); return; }
+  if (t.id === "cg-addown") { gDraft.items.push({n:"", s:2, r:10, u:"раз"}); cgRefresh(); return; }
+  if (t.id === "cg-copy" || t.id === "cg-send") {
+    if (!draftOk()) return; if (IS_TEAM && !gDraft.from) gDraft.from = CUR.name; const link = gradeLink(gDraft);
+    if (IS_TEAM) logSent({kind:"grade", t:"Оценка " + gDraft.g + " за " + isoRu(gDraft.date), link});
+    if (t.id === "cg-send" && navigator.share) navigator.share({title:"Оценка тренера: " + gDraft.g, text:"Оценка тренера. Откройте ссылку в приложении, чтобы принять оценку.", url:link}).catch(() => {}); else copyText(link);
+    return;
+  }
+  if (t.id === "cg-self") {
+    if (!draftOk()) return; const d = gDraft;
+    const e2 = receiveGrade(validateGrade(JSON.parse(JSON.stringify({v:1, k:"g", i:d.id, d:d.date, g:d.g, t:d.note, c:d.from, x:d.g < 4 ? {t:d.title, it:d.items.map(x => [x.n, x.s, x.r, x.u])} : undefined}))));
+    cgOpen = false; gDraft = null; renderCoach(); toast(e2 ? (e2.pen ? "Оценка записана: деталь пазла забрана" : "Оценка записана") : "Эта оценка уже есть");
+  }
+}
+function cgRefresh() { if (IS_TEAM) renderTeam(); else renderCoach(); }
+[$("cg-body"), $("tm-body")].forEach(c => { c.addEventListener("input", cgInput); c.addEventListener("change", cgChange); c.addEventListener("click", cgClick); });
+
+
+
+/* ---------- Задания: сторона спортсмена ---------- */
+function asgSched(a) {
+  const dn = w => (w && w.length ? w.slice().sort((x, y) => ((x + 6) % 7) - ((y + 6) % 7)).map(x => WDC[x]).join(" ") : "");
+  if (a.e && a.e === a.f) return "на " + isoRu(a.f);
+  const days = dn(a.w);
+  return a.e ? "с " + isoRu(a.f) + " по " + isoRu(a.e) + (days ? ", " + days : "") : "постоянно с " + isoRu(a.f) + ", " + (days || "каждый день");
+}
+function validateAssign(o) {
+  if (!o || o.v !== 1 || o.k !== "a") throw 0;
+  const id = String(o.i || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 24); if (!id) throw 0;
+  if (o.del) return {id, del:true};
+  const D = /^\d{4}-\d{2}-\d{2}$/, f = String(o.f), e = o.e ? String(o.e) : "";
+  if (!D.test(f) || (e && (!D.test(e) || e < f))) throw 0;
+  const w = Array.isArray(o.w) ? Array.from(new Set(o.w.map(Number))).filter(x => x >= 0 && x <= 6) : [];
+  const it = (Array.isArray(o.it) ? o.it : []).slice(0, 30).map(x => { if (!Array.isArray(x)) throw 0; const n = String(x[0]).trim().slice(0, 60), s = Math.round(+x[1]), r = Math.round(+x[2]); if (!n || !(s >= 1 && s <= 20) || !(r >= 1 && r <= 99999)) throw 0; return {n, s, r, u:x[3] === "сек" ? "сек" : "раз"}; });
+  if (!it.length) throw 0;
+  return {id, t:String(o.t || "Задание").trim().slice(0, 60) || "Задание", b:String(o.b || "").trim().slice(0, 40), f, e, w, it, c:String(o.c || "").trim().slice(0, 30)};
+}
+function showIncomingAssign() {
+  const o = aIncoming, ex = S.assign.find(a => a.id === o.id);
+  if (o.del) $("modal-body").innerHTML = ex ? `<h3 id="modal-t">Задание отменено</h3><p>Задание «${esc(ex.t)}» отменено.</p><button class="btn primary" id="as-ok">Убрать задание</button><button class="btn" id="as-cancel">Оставить</button>` : `<h3 id="modal-t">Задание</h3><p>Это задание у вас не найдено.</p><button class="btn" id="as-cancel">Закрыть</button>`;
+  else $("modal-body").innerHTML = `<h3 id="modal-t">Новое задание</h3><p style="margin:0"><b>${esc(o.t)}</b></p>${o.c ? `<p class="note" style="margin:2px 0 0">От: ${esc(o.c)}</p>` : ""}<p class="note">${esc(asgSched(o))}</p><ul>${o.it.map(x => `<li>${esc(x.n)}: ${x.s}×${x.r} ${x.u}</li>`).join("")}</ul><p class="note">Задание появится в плане в нужные дни.</p><button class="btn primary" id="as-ok">${ex ? "Обновить задание" : "Принять задание"}</button><button class="btn" id="as-cancel">Отмена</button>`;
+  $("modal").classList.add("show");
+}
+function applyAssign() {
+  const o = aIncoming; if (!o) return; closeModal(); aIncoming = null;
+  if (o.del) { S.assign = S.assign.filter(a => a.id !== o.id); save(); toast("Задание убрано"); if (!$("v-coach").hidden) renderCoach(); return; }
+  const rec = {id:o.id, t:o.t, b:o.b, f:o.f, e:o.e, w:o.w, it:o.it, c:o.c, at:iso(new Date())}, i = S.assign.findIndex(a => a.id === o.id);
+  if (i >= 0) S.assign[i] = rec; else S.assign.push(rec);
+  save(); cgTab = "grades"; showCoach(); toast("Задание добавлено в план");
+}
+
+/* ---------- Отчёт спортсмена ---------- */
+function dayReport(d) {
+  const rows = [], add = (n, s, r, u, dn, b) => rows.push([n, s, r, u, dn, b || ""]);
+  pList(d).forEach(x => add(x.n, x.s, x.r, x.u, pCount(d, x), x.blk));
+  autoFor(d).forEach(o => o.p.ex.forEach((x, i) => { const v = pVol(o.p, o.w, i); if (v[0] > 0) add(x.n, v[0], v[1], x.u, exCount(o.p, o.w, o.d, i), o.p.name); }));
+  if (absOn(d)) absList().forEach(x => add(x.n, x.s, x.r, x.u, aCount(d, x), ABS_BLK));
+  asgFor(d).forEach(a => a.it.forEach((x, i) => { let c = 0; for (let t = 0; t < x.s; t++) if (S.adone[asgKey(a, d, i, t)]) c++; add(x.n, x.s, x.r, x.u, c, a.t); }));
+  return rows;
+}
+function buildReport(from, to) {
+  const days = [];
+  for (let d = from; d <= to && days.length < 62; d = shiftIso(d, 1)) { const rows = dayReport(d); if (rows.length) days.push([d, rows]); }
+  const res = S.rec.filter(r => r.date >= from && r.date <= to && exOf(r.ex)).sort(cmp).map(r => [r.date, exOf(r.ex).n, ruOf(exOf(r.ex)), r.q]);
+  const goals = trk().filter(x => S.goals[x.id]).map(x => [x.n, S.goals[x.id], ruOf(x)]);
+  return {v:1, k:"r", i:"r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), n:CUR.name, f:from, t:to, d:days, r:res, g:goals};
+}
+function reportRange() {
+  const today = iso(new Date());
+  if (rpPeriod === "day") return [today, today];
+  if (rpPeriod === "week") return [shiftIso(today, -6), today];
+  if (rpPeriod === "month") return [shiftIso(today, -29), today];
+  const f = rpFrom || today, t = rpTo || today; return [f > today ? today : f, t > today ? today : t];
+}
+function reportHtml() {
+  const [f, t] = reportRange(), r = buildReport(f, t); let tot = 0, dn = 0;
+  r.d.forEach(([, rows]) => rows.forEach(x => { tot += x[1]; dn += x[4]; }));
+  let h = `<div class="card"><h3>Отчёт</h3><div class="seg" style="grid-template-columns:repeat(4,1fr)">${[["day", "Сегодня"], ["week", "7 дней"], ["month", "30 дней"], ["custom", "Свой"]].map(([k, l]) => `<button data-rp="${k}" class="${rpPeriod === k ? "sel" : ""}" style="min-height:44px"><b style="font-size:14px">${l}</b></button>`).join("")}</div>`;
+  if (rpPeriod === "custom") h += `<div class="ed-row" style="grid-template-columns:1fr 1fr"><div><label for="rp-f">С</label><input type="date" id="rp-f" value="${f}" max="${iso(new Date())}"></div><div><label for="rp-t">По</label><input type="date" id="rp-t" value="${t}" max="${iso(new Date())}"></div></div>`;
+  h += `<p style="margin:10px 0 0"><b>${isoRu(f)} – ${isoRu(t)}</b></p><div class="sumgrid"><div><small>Дней с занятиями</small><b>${r.d.length}</b></div><div><small>Выполнено подходов</small><b>${dn} из ${tot}</b></div><div><small>Выполнение</small><b>${tot ? Math.round(dn / tot * 100) : 0}%</b></div><div><small>Результатов</small><b>${r.r.length}</b></div></div>`;
+  if (r.d.length) h += `<ul class="hist" style="margin-top:10px">${r.d.map(([d, rows]) => { const a = rows.reduce((n, x) => n + x[1], 0), b = rows.reduce((n, x) => n + x[4], 0); return `<li><span class="d num">${isoRu(d).slice(0, 5)}</span><span class="t">${b} из ${a} подходов</span><span class="q ${b === a ? "up" : ""}">${Math.round(b / a * 100)}%</span></li>`; }).join("")}</ul>`;
+  else h += `<p class="note">За этот период занятий нет.</p>`;
+  return h + `<div class="actions"><button class="btn primary wide" data-rpa="share">Отправить</button><button class="btn wide" data-rpa="copy">Скопировать ссылку</button></div><div class="actions"><button class="btn wide" data-rpa="file">Сохранить файл</button></div><p class="note">Ссылку или файл откройте в профиле тренера или родителя: отчёт привяжется к спортсмену, результаты сохранятся.</p></div>`;
+}
+async function sendReport(mode) {
+  const [f, t] = reportRange(), r = buildReport(f, t);
+  if (!r.d.length && !r.r.length) { toast("За этот период нет данных"); return; }
+  if (mode === "file") {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(r)], {type:"application/json"}));
+    a.download = "otchet-" + ((CUR.name || "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "sportsmen") + "-" + f + "-" + t + ".json";
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast("Отчёт сохранён в загрузки"); return;
+  }
+  const link = await packLink(r);
+  if (mode === "share" && navigator.share) navigator.share({title:"Отчёт: " + CUR.name, text:"Отчёт о тренировках. Откройте ссылку в профиле тренера или родителя.", url:link}).catch(() => {}); else copyText(link);
+}
+function validateReport(o) {
+  if (!o || o.v !== 1 || o.k !== "r") throw 0;
+  const D = /^\d{4}-\d{2}-\d{2}$/, id = String(o.i || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 24), f = String(o.f), t = String(o.t);
+  if (!id || !D.test(f) || !D.test(t) || t < f || !Array.isArray(o.d) || o.d.length > 62) throw 0;
+  const days = o.d.map(row => {
+    if (!Array.isArray(row) || !D.test(row[0]) || !Array.isArray(row[1]) || row[1].length > 60) throw 0;
+    return [row[0], row[1].map(x => { if (!Array.isArray(x)) throw 0; const n = String(x[0]).trim().slice(0, 60), s = Math.round(+x[1]), r = Math.round(+x[2]), dn = Math.round(+x[4]); if (!n || !(s >= 1 && s <= 20) || !(r >= 0 && r <= 99999) || !(dn >= 0 && dn <= s)) throw 0; return [n, s, r, x[3] === "сек" ? "сек" : "раз", dn, String(x[5] || "").slice(0, 40)]; })];
+  });
+  const res = (Array.isArray(o.r) ? o.r : []).slice(0, 600).map(x => { if (!Array.isArray(x) || !D.test(x[0]) || !isFinite(+x[3]) || +x[3] < 0) throw 0; return [x[0], String(x[1]).trim().slice(0, 60), String(x[2] || "раз").slice(0, 10), +x[3]]; });
+  const goals = (Array.isArray(o.g) ? o.g : []).slice(0, 50).map(x => [String(x[0]).slice(0, 60), +x[1] || 0, String(x[2] || "раз").slice(0, 10)]);
+  return {id, name:String(o.n || "Спортсмен").trim().slice(0, 30) || "Спортсмен", f, t, days, res, goals};
+}
+
+/* ---------- Профили тренера и родителя: список подопечных ---------- */
+const TXT = IS_PARENT ? {h1:"Дети", my:"Мои дети", none:"Пока никого нет. Добавьте ребёнка, чтобы назначать упражнения и получать отчёты.", add:"Новый ребёнок", back:"‹ Все дети", del:"Удалить ребёнка", cnt:"детей", who:"ребёнка", rep:"в профиле родителя"} : {h1:"Спортсмены", my:"Мои спортсмены", none:"Пока никого нет. Добавьте спортсмена, чтобы ставить оценки, назначать упражнения и получать отчёты.", add:"Новый спортсмен", back:"‹ Все спортсмены", del:"Удалить спортсмена", cnt:"спортсменов", who:"спортсмена", rep:"в профиле тренера"};
+let teamMode = "list", teamAid = null, aDraft = null, xDraft = null;
+const athleteOf = id => S.team.athletes.find(a => a.id === id);
+function logSent(e) { S.team.sent.unshift(Object.assign({id:"s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), aid:teamAid, at:iso(new Date())}, e)); S.team.sent = S.team.sent.slice(0, 80); save(); }
+function athleteData(aid) {
+  const days = {}, res = {}, goals = {};
+  S.team.reports.filter(r => r.aid === aid).sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0).forEach(r => {
+    r.days.forEach(([d, rows]) => { days[d] = rows; });
+    r.res.forEach(x => { res[x[0] + "|" + x[1]] = x; });
+    r.goals.forEach(g => { goals[g[0]] = g; });
+  });
+  return {days, res, goals};
+}
+function weeklyStats(days) {
+  const w = {}; Object.keys(days).forEach(d => { const m = weekMon(d); w[m] = w[m] || {t:0, dn:0, days:0}; days[d].forEach(x => { w[m].t += x[1]; w[m].dn += x[4]; }); w[m].days++; });
+  return Object.keys(w).sort().map(m => ({mon:m, t:w[m].t, dn:w[m].dn, days:w[m].days, pct:w[m].t ? Math.round(w[m].dn / w[m].t * 100) : 0}));
+}
+function resultTrends(res) {
+  const by = {}; Object.keys(res).forEach(k => { const x = res[k]; (by[x[1]] = by[x[1]] || {name:x[1], unit:x[2], pts:[]}).pts.push({d:x[0], q:x[3]}); });
+  return Object.keys(by).sort((a, b) => a.localeCompare(b, "ru")).map(n => {
+    const g = by[n]; g.pts.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+    g.first = g.pts[0]; g.last = g.pts[g.pts.length - 1]; g.prev = g.pts.length > 1 ? g.pts[g.pts.length - 2] : null;
+    g.dPrev = g.prev ? g.last.q - g.prev.q : 0; g.dFirst = g.pts.length > 1 ? g.last.q - g.first.q : 0; return g;
+  });
+}
+function athleteStats(aid) {
+  const rs = S.team.reports.filter(r => r.aid === aid); if (!rs.length) return {summary:"отчётов пока нет"};
+  const w = weeklyStats(athleteData(aid).days), l = w[w.length - 1], p = w.length > 1 ? w[w.length - 2] : null, last = rs.map(r => r.t).sort().pop();
+  let t = "отчёт по " + isoRu(last).slice(0, 5) + ", выполнение " + (l ? l.pct + "%" : "—");
+  if (l && p) t += l.pct > p.pct ? " ▲" : l.pct < p.pct ? " ▼" : "";
+  return {summary:t};
+}
+const sgn = d => (d > 0 ? "+" : d < 0 ? "−" : "") + fnum(Math.abs(d));
+const arrowCls = d => d > 0 ? "up" : d < 0 ? "down" : "flat";
+const arrowTxt = d => d > 0 ? "▲" : d < 0 ? "▼" : "=";
+function teamListHtml() {
+  const T = S.team;
+  let h = `<div class="card"><h3>${TXT.my}</h3>${T.athletes.length ? "" : `<p class="note" style="margin-top:0">${TXT.none}</p>`}`;
+  T.athletes.forEach(a => { h += `<button class="arow" type="button" data-tm-open="${a.id}"><span class="nm">${esc(a.name)}<small>${esc(athleteStats(a.id).summary)}</small></span><span aria-hidden="true">›</span></button>`; });
+  h += `<label for="tm-name">${TXT.add}</label><div class="ed-top"><div><input type="text" id="tm-name" maxlength="30" placeholder="Имя"></div><button class="btn primary" type="button" id="tm-add" style="min-height:50px">Добавить</button></div></div>`;
+  return h + `<div class="actions"><button class="btn wide" type="button" data-tma="file">Открыть отчёт из файла</button></div><input type="file" id="tm-file" accept="application/json,.json" hidden>`;
+}
+function athleteHtml(a) {
+  const rs = S.team.reports.filter(r => r.aid === a.id).sort((x, y) => x.t < y.t ? 1 : -1), D = athleteData(a.id), wk = weeklyStats(D.days), tr = resultTrends(D.res);
+  const acts = IS_PARENT ? `<button class="btn primary" type="button" data-tma="assign">Задание</button><button class="btn primary" type="button" data-tma="sched">Расписание</button><button class="btn" type="button" data-tma="file">Отчёт из файла</button>` : `<button class="btn primary" type="button" data-tma="grade">Оценка</button><button class="btn primary" type="button" data-tma="assign">Задание</button><button class="btn" type="button" data-tma="complex">Комплекс</button><button class="btn" type="button" data-tma="file">Отчёт из файла</button>`;
+  let h = `<div class="actions" style="margin:0 0 10px"><button class="btn" type="button" id="tm-back">${TXT.back}</button></div><div class="card"><h3>${esc(a.name)}</h3><div class="tmgrid">${acts}</div>
+    <div class="actions"><button class="btn danger wide" type="button" data-tma="del">${TXT.del}</button></div><input type="file" id="tm-file" accept="application/json,.json" hidden></div>`;
+  if (wk.length) {
+    const rev = wk.slice().reverse().slice(0, 10);
+    h += `<div class="card"><h3>Выполнение плана по неделям</h3><ul class="hist">${rev.map((w, i) => { const pv = rev[i + 1], d = pv ? w.pct - pv.pct : 0; return `<li><span class="d num">${isoRu(w.mon).slice(0, 5)}</span><span class="t">${w.dn} из ${w.t} подходов</span><span class="q ${pv ? arrowCls(d) : ""}">${w.pct}%${pv ? " " + arrowTxt(d) + (d ? " " + sgn(d) : "") : ""}</span></li>`; }).join("")}</ul><p class="note">Стрелка показывает изменение к предыдущей неделе в процентных пунктах.</p></div>`;
+  }
+  if (tr.length) {
+    const imp = tr.filter(x => x.dPrev > 0).length, wor = tr.filter(x => x.dPrev < 0).length;
+    h += `<div class="card"><h3>Результаты</h3><p class="note" style="margin-top:0">Улучшилось: <b class="up">${imp}</b>, ухудшилось: <b class="down">${wor}</b></p>${tr.map(g => `<div class="rec" style="margin-bottom:14px"><div class="n">${esc(g.name)}</div><div class="best num">${fnum(g.last.q)} <small>${esc(g.unit)}</small></div><div class="meta num">${g.prev ? `<span class="${arrowCls(g.dPrev)}">${arrowTxt(g.dPrev)} ${g.dPrev ? sgn(g.dPrev) : "без изменений"}</span> к прошлому (${fnum(g.prev.q)}, ${isoRu(g.prev.d).slice(0, 5)})${g.pts.length > 2 ? ", с начала " + sgn(g.dFirst) : ""}` : "первый результат, " + isoRu(g.last.d).slice(0, 5)}</div><div></div><div class="sp">${spark(g.pts.map(x => x.q))}</div></div>`).join("")}</div>`;
+  }
+  h += `<div class="card"><h3>Отчёты</h3>${rs.length ? `<ul class="hist">${rs.map(r => { let t = 0, dn = 0; r.days.forEach(([, rows]) => rows.forEach(x => { t += x[1]; dn += x[4]; })); return `<li><span class="d num" style="flex-basis:112px">${isoRu(r.f).slice(0, 5)}–${isoRu(r.t).slice(0, 5)}</span><span class="t">${t ? Math.round(dn / t * 100) : 0}% (${dn} из ${t})</span><button class="x" type="button" data-tm-delrep="${r.id}" aria-label="Удалить отчёт">✕</button></li>`; }).join("")}</ul>` : `<p class="note" style="margin:0">Отчётов пока нет. Откройте ссылку или файл отчёта.</p>`}</div>`;
+  const sent = S.team.sent.filter(x => x.aid === a.id);
+  if (sent.length) h += `<div class="card"><h3>Отправлено</h3><ul class="hist">${sent.slice(0, 20).map(x => `<li><span class="d num">${isoRu(x.at).slice(0, 5)}</span><span class="t">${esc(x.t)}</span><button class="x" type="button" data-tm-resend="${x.id}" aria-label="Скопировать ссылку ещё раз">↻</button>${x.kind === "assign" ? `<button class="x" type="button" data-tm-cancel="${x.id}" aria-label="Отменить задание">⊘</button>` : ""}</li>`).join("")}</ul><p class="note">↻ копирует ссылку ещё раз, ⊘ отправляет отмену задания.</p></div>`;
+  return h;
+}
+function asgComposerHtml() {
+  const d = aDraft, a = athleteOf(teamAid), D = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], order = [1, 2, 3, 4, 5, 6, 0], bl = blockNames().filter(n => S.lib.some(x => x.blk === n));
+  let h = `<div class="card"><h3>Задание: ${esc(a.name)}</h3>
+    <label for="as-title" style="margin-top:0">Название</label><input type="text" id="as-title" maxlength="60" value="${esc(d.title)}" placeholder="например: Силовая на ноги">
+    <label for="as-blk">Блок (необязательно)</label><input type="text" id="as-blk" list="blocks" maxlength="40" value="${esc(d.blk)}">`;
+  d.items.forEach((x, i) => { h += `<div class="sub"><div class="ed-top"><div><label>Упражнение</label><input type="text" maxlength="60" value="${esc(x.n)}" data-ai="${i}" data-f="n"></div><button class="del" type="button" data-adelit="${i}" aria-label="Убрать упражнение">✕</button></div><div class="ed-row"><div><label>Подходов</label><input type="number" inputmode="numeric" min="1" max="20" value="${x.s}" data-ai="${i}" data-f="s"></div><div><label>Повторов</label><input type="number" inputmode="numeric" min="1" value="${x.r}" data-ai="${i}" data-f="r"></div><div><label>Единица</label><select data-ai="${i}" data-f="u">${unitOpts(x.u)}</select></div></div></div>`; });
+  h += `${S.lib.length ? `<label for="as-lib">Добавить из справочника</label><select id="as-lib"><option value="">Выберите упражнение…</option>${S.lib.map(x => `<option value="${x.id}">${esc(x.n)} (${x.s}×${x.r})</option>`).join("")}</select>` : ""}
+    ${bl.length ? `<label for="as-blksel">Добавить блок целиком</label><select id="as-blksel"><option value="">Выберите блок…</option>${bl.map(n => `<option value="${esc(n)}">${esc(n)} (${S.lib.filter(x => x.blk === n).length})</option>`).join("")}</select>` : ""}
+    <div class="actions"><button class="btn wide" type="button" id="as-addown">＋ Своё упражнение</button></div>
+    <label>Когда</label><div class="seg three">${[["day", "На день"], ["period", "Период"], ["perm", "Постоянно"]].map(([k, l]) => `<button type="button" data-ak="${k}" class="${d.kind === k ? "sel" : ""}" style="min-height:48px"><b style="font-size:15px">${l}</b></button>`).join("")}</div>
+    <div class="ed-row" style="grid-template-columns:${d.kind === "period" ? "1fr 1fr" : "1fr"}"><div><label for="as-from">${d.kind === "day" ? "Дата" : "С"}</label><input type="date" id="as-from" value="${esc(d.from)}"></div>${d.kind === "period" ? `<div><label for="as-to">По</label><input type="date" id="as-to" value="${esc(d.to)}"></div>` : ""}</div>`;
+  if (d.kind !== "day") h += `<label>Дни недели (пусто: каждый день)</label><div class="dchips" role="group">${order.map(w => `<button type="button" class="daychip" data-awd="${w}" aria-pressed="${d.days.indexOf(w) >= 0}">${D[(w + 6) % 7]}</button>`).join("")}</div>`;
+  return h + `<div class="actions"><button class="btn primary wide" type="button" id="as-send">Отправить</button><button class="btn wide" type="button" id="as-copy">Скопировать ссылку</button></div><div class="actions"><button class="btn wide" type="button" id="as-close">Закрыть</button></div><p class="note">Ссылку откройте на телефоне ${TXT.who} в этом приложении: задание появится в плане.</p></div>`;
+}
+function cxComposerHtml() {
+  const d = xDraft, a = athleteOf(teamAid), D = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"], order = [1, 2, 3, 4, 5, 6, 0];
+  if (!S.progs.length) return `<div class="card"><h3>Комплекс: ${esc(a.name)}</h3><p class="note" style="margin-top:0">У вас пока нет комплексов. Создайте комплекс на вкладке «Комплексы», затем вернитесь сюда.</p><div class="actions"><button class="btn wide" type="button" id="cx-close">Закрыть</button></div></div>`;
+  return `<div class="card"><h3>Комплекс: ${esc(a.name)}</h3><label for="cx-prog" style="margin-top:0">Комплекс</label><select id="cx-prog">${S.progs.map(p => `<option value="${p.id}"${d.pid === p.id ? " selected" : ""}>${esc(p.name)}, ${p.weeks} нед.</option>`).join("")}</select>
+    <label for="cx-start">Дата начала</label><input type="date" id="cx-start" value="${esc(d.start)}">
+    <label>Дни тренировок (пусто: как в комплексе)</label><div class="dchips" role="group">${order.map(w => `<button type="button" class="daychip" data-cxwd="${w}" aria-pressed="${d.days.indexOf(w) >= 0}">${D[(w + 6) % 7]}</button>`).join("")}</div>
+    <div class="actions"><button class="btn primary wide" type="button" id="cx-send">Отправить</button><button class="btn wide" type="button" id="cx-copy">Скопировать ссылку</button></div><div class="actions"><button class="btn wide" type="button" id="cx-close">Закрыть</button></div><p class="note">Спортсмен откроет ссылку, сможет уточнить дату начала и добавить комплекс в свой профиль.</p></div>`;
+}
+function renderTeam() {
+  const T = S.team; $("tm-sub").textContent = T.athletes.length ? TXT.cnt + " " + T.athletes.length : "";
+  const a = athleteOf(teamAid); if (teamMode !== "list" && !a) { teamMode = "list"; teamAid = null; }
+  $("tm-body").innerHTML = teamMode === "grade" ? composerHtml() : teamMode === "assign" ? asgComposerHtml() : teamMode === "complex" ? cxComposerHtml() : teamMode === "athlete" ? athleteHtml(a) : teamListHtml();
+}
+function asgValid() {
+  const d = aDraft; d.title = d.title.trim() || "Задание";
+  if (!d.items.length) { toast("Добавьте хотя бы одно упражнение"); return null; }
+  for (const x of d.items) { const s = Math.round(+x.s), r = Math.round(+x.r); if (!String(x.n).trim() || !(s >= 1 && s <= 20) || !(r >= 1)) { toast("Проверьте упражнения задания"); return null; } x.s = s; x.r = r; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.from)) { toast("Укажите дату"); return null; }
+  if (d.kind === "period" && (!/^\d{4}-\d{2}-\d{2}$/.test(d.to) || d.to < d.from)) { toast("Укажите период: дата «По» не раньше даты «С»"); return null; }
+  return {v:1, k:"a", i:d.id, t:d.title.slice(0, 60), b:d.blk.trim().slice(0, 40), f:d.from, e:d.kind === "perm" ? "" : d.kind === "day" ? d.from : d.to, w:d.kind === "day" ? [] : d.days.slice(), it:d.items.map(x => [String(x.n).trim(), x.s, x.r, x.u]), c:CUR.name};
+}
+function shareLink(link, title, text) { if (navigator.share) navigator.share({title, text, url:link}).catch(() => {}); else copyText(link); }
+function teamInput(e) {
+  const el = e.target;
+  if (teamMode === "assign" && aDraft) {
+    if (el.id === "as-title") aDraft.title = el.value; else if (el.id === "as-blk") aDraft.blk = el.value; else if (el.id === "as-from") aDraft.from = el.value; else if (el.id === "as-to") aDraft.to = el.value;
+    else if (el.dataset.ai !== undefined && aDraft.items[+el.dataset.ai]) aDraft.items[+el.dataset.ai][el.dataset.f] = el.value;
+  } else if (teamMode === "complex" && xDraft && el.id === "cx-start") xDraft.start = el.value;
+}
+function teamChange(e) {
+  const el = e.target;
+  if (el.id === "tm-file") { const f = el.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { rIncoming = validateReport(JSON.parse(rd.result)); showIncomingReport(); } catch (x) { toast("Файл не подходит"); } }; rd.readAsText(f); el.value = ""; return; }
+  if (teamMode === "assign" && aDraft) {
+    if (el.id === "as-lib" && el.value) { const x = S.lib.find(v => v.id === +el.value); if (x) { aDraft.items.push({n:x.n, s:x.s, r:x.r, u:x.u}); renderTeam(); } }
+    else if (el.id === "as-blksel" && el.value) { S.lib.filter(x => x.blk === el.value).forEach(x => aDraft.items.push({n:x.n, s:x.s, r:x.r, u:x.u})); if (!aDraft.blk) aDraft.blk = el.value; if (!aDraft.title) aDraft.title = el.value; renderTeam(); }
+    else if (el.dataset.ai !== undefined && el.dataset.f === "u" && aDraft.items[+el.dataset.ai]) aDraft.items[+el.dataset.ai].u = el.value;
+  } else if (teamMode === "complex" && xDraft && el.id === "cx-prog") xDraft.pid = el.value;
+}
+async function teamClick(e) {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "tm-add") { const n = $("tm-name").value.trim(); if (!n) { toast("Введите имя"); return; } S.team.athletes.push({id:"a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), name:n.slice(0, 30), added:iso(new Date())}); save(); renderTeam(); toast("Добавлено"); return; }
+  if (t.dataset.tmOpen) { teamAid = t.dataset.tmOpen; teamMode = "athlete"; renderTeam(); window.scrollTo(0, 0); return; }
+  if (t.id === "tm-back") { teamMode = "list"; teamAid = null; renderTeam(); return; }
+  if (t.dataset.tma) {
+    const k = t.dataset.tma;
+    if (k === "file") { $("tm-file").click(); return; }
+    if (k === "sched") { scChild = teamAid; scMon = weekMon(iso(new Date())); document.querySelector('nav button[data-tab="sched"]').click(); return; }
+    if (k === "grade") { teamMode = "grade"; gDraft = newGDraft(); cgOpen = true; }
+    else if (k === "assign") { teamMode = "assign"; aDraft = {id:"a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), title:"", blk:"", items:[], kind:"day", from:iso(new Date()), to:"", days:[]}; }
+    else if (k === "complex") { teamMode = "complex"; xDraft = {pid:S.progs[0] ? S.progs[0].id : "", start:iso(new Date()), days:[]}; }
+    else if (k === "del") { const a = athleteOf(teamAid); if (a && confirm("Удалить «" + a.name + "» вместе с отчётами и историей?")) { S.team.athletes = S.team.athletes.filter(x => x.id !== a.id); S.team.reports = S.team.reports.filter(x => x.aid !== a.id); S.team.sent = S.team.sent.filter(x => x.aid !== a.id); save(); teamMode = "list"; teamAid = null; } else return; }
+    renderTeam(); window.scrollTo(0, 0); return;
+  }
+  if (t.dataset.tmDelrep) { if (confirm("Удалить этот отчёт?")) { S.team.reports = S.team.reports.filter(r => r.id !== t.dataset.tmDelrep); save(); renderTeam(); } return; }
+  if (t.dataset.tmResend) { const x = S.team.sent.find(v => v.id === t.dataset.tmResend); if (x) shareLink(x.link, x.t, "Откройте ссылку в приложении."); return; }
+  if (t.dataset.tmCancel) {
+    const x = S.team.sent.find(v => v.id === t.dataset.tmCancel); if (!x || !x.pid) { toast("Нечего отменять"); return; }
+    const link = await packLink({v:1, k:"a", i:x.pid, del:1}); logSent({kind:"cancel", t:"Отмена: " + x.t, link}); shareLink(link, "Отмена задания", "Откройте ссылку в приложении, чтобы убрать задание."); renderTeam(); return;
+  }
+  if (teamMode === "assign" && aDraft) {
+    if (t.id === "as-close") { teamMode = "athlete"; renderTeam(); return; }
+    if (t.dataset.ak) { aDraft.kind = t.dataset.ak; renderTeam(); return; }
+    if (t.dataset.awd !== undefined) { const w = +t.dataset.awd, i = aDraft.days.indexOf(w); if (i >= 0) aDraft.days.splice(i, 1); else aDraft.days.push(w); t.setAttribute("aria-pressed", i < 0); return; }
+    if (t.dataset.adelit !== undefined) { aDraft.items.splice(+t.dataset.adelit, 1); renderTeam(); return; }
+    if (t.id === "as-addown") { aDraft.items.push({n:"", s:3, r:10, u:"раз"}); renderTeam(); return; }
+    if (t.id === "as-send" || t.id === "as-copy") {
+      const o = asgValid(); if (!o) return; const link = await packLink(o);
+      logSent({kind:"assign", t:"Задание: " + o.t + " (" + asgSched({f:o.f, e:o.e, w:o.w}) + ")", link, pid:o.i});
+      if (t.id === "as-send") shareLink(link, "Задание: " + o.t, "Задание. Откройте ссылку в приложении."); else copyText(link);
+    }
+    return;
+  }
+  if (teamMode === "complex" && xDraft) {
+    if (t.id === "cx-close") { teamMode = "athlete"; renderTeam(); return; }
+    if (t.dataset.cxwd !== undefined) { const w = +t.dataset.cxwd, i = xDraft.days.indexOf(w); if (i >= 0) xDraft.days.splice(i, 1); else xDraft.days.push(w); t.setAttribute("aria-pressed", i < 0); return; }
+    if (t.id === "cx-send" || t.id === "cx-copy") {
+      const p = S.progs.find(v => v.id === xDraft.pid) || S.progs[0]; if (!p) return;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(xDraft.start)) { toast("Укажите дату начала"); return; }
+      const link = await packLink({v:1, k:"c", i:p.id, n:p.name, s:xDraft.start, w:p.weeks, d:xDraft.days.length ? xDraft.days.slice() : p.days.slice(), r:p.rest, e:p.ex.map(x => [x.n, x.u]), o:p.vol});
+      logSent({kind:"complex", t:"Комплекс: " + p.name + " с " + isoRu(xDraft.start), link});
+      if (t.id === "cx-send") shareLink(link, "Комплекс: " + p.name, "Комплекс. Откройте ссылку в приложении."); else copyText(link);
+    }
+  }
+}
+[$("tm-body")].forEach(c => { c.addEventListener("input", teamInput); c.addEventListener("change", teamChange); c.addEventListener("click", teamClick); });
+
+/* --- получение отчёта --- */
+function showIncomingReport() {
+  const o = rIncoming; if (!o) return; let tot = 0, dn = 0; o.days.forEach(([, rows]) => rows.forEach(x => { tot += x[1]; dn += x[4]; }));
+  const head = `<h3 id="modal-t">Отчёт спортсмена</h3><p style="margin:0"><b>${esc(o.name)}</b></p><p class="note" style="margin:2px 0 8px">${isoRu(o.f)} – ${isoRu(o.t)}: занятий ${o.days.length}, подходов ${dn} из ${tot} (${tot ? Math.round(dn / tot * 100) : 0}%), результатов ${o.res.length}</p>`;
+  if (!IS_TEAM) { $("modal-body").innerHTML = head + `<p class="note">Это отчёт для тренера или родителя. Чтобы его сохранить, откройте ссылку в профиле тренера или родителя: нажмите на логотип в шапке и выберите или создайте такой профиль.</p><button class="btn" id="rp-cancel">Закрыть</button>`; }
+  else {
+    const dup = S.team.reports.some(r => r.id === o.id), match = S.team.athletes.find(a => a.name.toLowerCase() === o.name.toLowerCase());
+    $("modal-body").innerHTML = head + (dup ? `<p class="note">Этот отчёт уже сохранён.</p><button class="btn" id="rp-cancel">Закрыть</button>` : `<label for="rp-ath" style="margin-top:0">Привязать к: </label><select id="rp-ath">${S.team.athletes.map(a => `<option value="${a.id}"${match && match.id === a.id ? " selected" : ""}>${esc(a.name)}</option>`).join("")}<option value="new"${match ? "" : " selected"}>Новый: ${esc(o.name)}</option></select><button class="btn primary" id="rp-ok">Сохранить отчёт</button><button class="btn" id="rp-cancel">Отмена</button>`);
+  }
+  $("modal").classList.add("show");
+}
+function applyReport() {
+  const o = rIncoming; if (!o) return; const sel = $("rp-ath").value; closeModal(); rIncoming = null;
+  if (S.team.reports.some(r => r.id === o.id)) { toast("Этот отчёт уже сохранён"); return; }
+  let aid = sel; if (sel === "new") { aid = "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4); S.team.athletes.push({id:aid, name:o.name, added:iso(new Date())}); }
+  S.team.reports.push({id:o.id, aid, f:o.f, t:o.t, at:iso(new Date()) + "T" + new Date().toTimeString().slice(0, 8), days:o.days, res:o.res, goals:o.goals});
+  save(); document.querySelector('nav button[data-tab="team"]').click(); teamAid = aid; teamMode = "athlete"; renderTeam(); window.scrollTo(0, 0); toast("Отчёт сохранён");
+}
+function initRole() {
+  const nav = document.querySelector("nav"), btn = t => nav.querySelector('[data-tab="' + t + '"]'), lab = (b, t) => { b.lastChild.textContent = t; };
+  if (IS_COACH) { ["rec", "abs", "body"].forEach(t => { btn(t).hidden = true; }); btn("team").hidden = false; lab(btn("train"), "Комплексы"); lab(btn("plan"), "Справочник"); }
+  else if (IS_PARENT) { ["rec", "abs", "body", "train", "media"].forEach(t => { btn(t).hidden = true; }); btn("team").hidden = false; btn("sched").hidden = false; }
+  if (IS_TEAM) { lab(btn("team"), TXT.h1); $("v-team").querySelector("h1").textContent = TXT.h1; }
+  nav.style.gridTemplateColumns = "repeat(" + nav.querySelectorAll("button:not([hidden])").length + ",1fr)";
+  if (IS_TEAM) btn("team").click();
+}
+
+/* ---------- Расписание тренировок детей (профиль родителя) ---------- */
+let scMon = weekMon(iso(new Date())), scChild = "", scMode = "list", scDraft = null, scEditId = null;
+const childName = id => { const a = athleteOf(id); return a ? a.name : "—"; };
+const money = n => (Math.round((+n || 0) * 100) / 100).toLocaleString("ru-RU") + " ₽";
+const WD7 = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+const dayLabel = d => WD7[(parseIso(d).getDay() + 6) % 7] + " " + fmt(parseIso(d));
+function schedIn(from, to) { return S.sched.filter(x => x.d >= from && x.d <= to && (!scChild || x.aid === scChild)).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.t < b.t ? -1 : a.t > b.t ? 1 : 0); }
+function schedSum(list) {
+  const ex = list.filter(x => x.pay === "extra");
+  return {n:list.length, sub:list.length - ex.length, ex:ex.length, total:ex.reduce((a, x) => a + (+x.amt || 0), 0), unpaid:ex.filter(x => !x.paid).reduce((a, x) => a + (+x.amt || 0), 0), unpaidN:ex.filter(x => !x.paid).length};
+}
+function renderSched() {
+  const kids = S.team.athletes;
+  if (scMode === "form") { $("sc-sub").textContent = scEditId ? "изменение занятия" : "новое занятие"; $("sc-body").innerHTML = schedFormHtml(); return; }
+  const sun = shiftIso(scMon, 6), wk = schedIn(scMon, sun), sw = schedSum(wk), all = schedSum(S.sched.filter(x => !scChild || x.aid === scChild));
+  $("sc-sub").textContent = all.unpaidN ? "не оплачено: " + money(all.unpaid) : "";
+  let h = `<div class="sc-wk"><button type="button" data-scw="-1" aria-label="Предыдущая неделя">‹</button><b class="num">${fmt(parseIso(scMon))} – ${fmt(parseIso(sun))}</b><button type="button" data-scw="1" aria-label="Следующая неделя">›</button></div>`;
+  if (kids.length > 1 || scChild) h += `<div class="dchips" style="margin-bottom:10px;grid-template-columns:repeat(${Math.min(kids.length + 1, 4)},1fr)"><button type="button" class="daychip" data-scc="" aria-pressed="${!scChild}">Все</button>${kids.map(a => `<button type="button" class="daychip" data-scc="${a.id}" aria-pressed="${scChild === a.id}">${esc(a.name)}</button>`).join("")}</div>`;
+  h += `<div class="card"><h3>Неделя</h3><div class="sumgrid" style="margin-top:0"><div><small>Занятий</small><b>${sw.n}</b></div><div><small>Абонемент / доп</small><b>${sw.sub} / ${sw.ex}</b></div><div><small>Доп за неделю</small><b>${money(sw.total)}</b></div><div><small>Не оплачено</small><b class="${sw.unpaid ? "down" : ""}">${money(sw.unpaid)}</b></div></div>${all.unpaidN ? `<p class="note" style="margin:8px 0 0">Всего неоплаченных доп. занятий${scChild ? " у «" + esc(childName(scChild)) + "»" : ""}: ${all.unpaidN} на ${money(all.unpaid)}</p>` : ""}</div>`;
+  h += `<div class="actions" style="margin:0 0 10px"><button class="btn primary wide" type="button" id="sc-new">＋ Занятие</button></div>`;
+  if (!kids.length) h += `<div class="restcard"><b>Сначала добавьте детей</b>Откройте вкладку «Дети» и добавьте ребёнка.</div>`;
+  else if (!wk.length) h += `<div class="restcard"><b>На эту неделю занятий нет</b>Нажмите «＋ Занятие», чтобы добавить.</div>`;
+  else {
+    let last = "";
+    wk.forEach(x => {
+      if (x.d !== last) { if (last) h += `</ul>`; h += `<h3 class="bh2"><span>${dayLabel(x.d)}</span></h3><ul class="plain">`; last = x.d; }
+      h += `<li class="card"><div class="sc-top"><span class="sc-time">${x.t}</span><div style="flex:1"><b>${esc(x.ty)}</b><div class="note" style="margin:0">${esc(childName(x.aid))}${x.note ? ", " + esc(x.note) : ""}</div></div></div>
+        <div class="actions" style="margin-top:10px;align-items:center">${x.pay === "sub" ? `<span class="pill2 pay-sub">Абонемент</span>` : `<span class="pill2 ${x.paid ? "pay-paid" : "pay-unpaid"}">Доп ${money(x.amt)}: ${x.paid ? "оплачено" : "не оплачено"}</span><button class="btn ${x.paid ? "" : "primary"}" type="button" data-scpay="${x.id}" style="min-height:44px;margin-left:auto">${x.paid ? "Снять оплату" : "Отметить оплаченным"}</button>`}<button class="btn" type="button" data-scedit="${x.id}" style="min-height:44px;${x.pay === "sub" ? "margin-left:auto" : ""}" aria-label="Изменить занятие">✎</button></div></li>`;
+    });
+    if (last) h += `</ul>`;
+  }
+  $("sc-body").innerHTML = h;
+}
+function newSDraft() {
+  const d = iso(new Date());
+  return {aid:scChild || (S.team.athletes[0] ? S.team.athletes[0].id : ""), ty:"", d, t:"18:00", rep:"once", days:[(parseIso(d).getDay())], until:shiftIso(d, 27), pay:"sub", amt:"", paid:false, note:"", ser:""};
+}
+function schedFormHtml() {
+  const d = scDraft, kids = S.team.athletes, types = Array.from(new Set(S.sched.map(x => x.ty).concat(["Групповая тренировка", "Индивидуальная тренировка", "ОФП", "Растяжка", "Хореография", "Лёд"])));
+  if (!kids.length) return `<div class="restcard"><b>Сначала добавьте детей</b>Откройте вкладку «Дети».</div><div class="actions"><button class="btn wide" type="button" id="sc-cancel">Назад</button></div>`;
+  const order = [1, 2, 3, 4, 5, 6, 0];
+  let h = `<div class="card"><h3>${scEditId ? "Изменить занятие" : "Новое занятие"}</h3>
+    <label for="sc-aid" style="margin-top:0">Ребёнок</label><select id="sc-aid">${kids.map(a => `<option value="${a.id}"${d.aid === a.id ? " selected" : ""}>${esc(a.name)}</option>`).join("")}</select>
+    <label for="sc-ty">Тип тренировки</label><input type="text" id="sc-ty" list="sc-types" maxlength="40" value="${esc(d.ty)}" placeholder="например: групповая, лёд"><datalist id="sc-types">${types.map(t => `<option value="${esc(t)}">`).join("")}</datalist>
+    <div class="ed-row" style="grid-template-columns:1fr 1fr"><div><label for="sc-d">Дата</label><input type="date" id="sc-d" value="${esc(d.d)}"></div><div><label for="sc-t">Время</label><input type="time" id="sc-t" value="${esc(d.t)}"></div></div>`;
+  if (!scEditId) {
+    h += `<label>Повтор</label><div class="seg two">${[["once", "Один раз"], ["weekly", "Каждую неделю"]].map(([k, l]) => `<button type="button" data-screp="${k}" class="${d.rep === k ? "sel" : ""}" style="min-height:48px"><b style="font-size:15px">${l}</b></button>`).join("")}</div>`;
+    if (d.rep === "weekly") h += `<label>Дни недели</label><div class="dchips" role="group">${order.map(w => `<button type="button" class="daychip" data-scwd="${w}" aria-pressed="${d.days.indexOf(w) >= 0}">${WD7[(w + 6) % 7]}</button>`).join("")}</div><label for="sc-until">Повторять до</label><input type="date" id="sc-until" value="${esc(d.until)}">`;
+  }
+  h += `<label>Оплата</label><div class="seg two">${[["sub", "Абонемент"], ["extra", "Доп"]].map(([k, l]) => `<button type="button" data-scpay2="${k}" class="${d.pay === k ? "sel" : ""}" style="min-height:48px"><b style="font-size:15px">${l}</b></button>`).join("")}</div>`;
+  if (d.pay === "extra") h += `<label for="sc-amt">Сумма, ₽</label><input type="number" id="sc-amt" inputmode="decimal" min="0" step="any" value="${esc(d.amt)}" placeholder="например: 1500"><label>Статус оплаты</label><div class="seg two">${[[false, "Не оплачено"], [true, "Оплачено"]].map(([k, l]) => `<button type="button" data-scpaid="${k}" class="${d.paid === k ? "sel" : ""}" style="min-height:48px"><b style="font-size:15px">${l}</b></button>`).join("")}</div>`;
+  h += `<label for="sc-note">Заметка (необязательно)</label><input type="text" id="sc-note" maxlength="80" value="${esc(d.note)}">
+    <div class="actions"><button class="btn primary wide" type="button" id="sc-save">Сохранить</button><button class="btn wide" type="button" id="sc-cancel">Отмена</button></div>`;
+  if (scEditId) h += `<div class="actions"><button class="btn danger wide" type="button" id="sc-del">Удалить занятие</button></div>${d.ser ? `<div class="actions"><button class="btn danger wide" type="button" id="sc-delser">Удалить это и все следующие</button></div>` : ""}`;
+  return h + `</div>`;
+}
+function schedSave() {
+  const d = scDraft, D = /^\d{4}-\d{2}-\d{2}$/;
+  if (!athleteOf(d.aid)) { toast("Выберите ребёнка"); return; }
+  if (!d.ty.trim()) { toast("Укажите тип тренировки"); return; }
+  if (!D.test(d.d)) { toast("Укажите дату"); return; }
+  if (!/^\d{2}:\d{2}$/.test(d.t)) { toast("Укажите время"); return; }
+  let amt = 0; if (d.pay === "extra") { amt = parseFloat(String(d.amt).replace(",", ".")); if (!(amt >= 0) || d.amt === "") { toast("Укажите сумму доп. занятия"); return; } }
+  const base = {aid:d.aid, ty:d.ty.trim().slice(0, 40), t:d.t, pay:d.pay, amt:d.pay === "extra" ? amt : 0, paid:d.pay === "extra" ? !!d.paid : false, note:d.note.trim().slice(0, 80)};
+  const nid = () => "z" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  if (scEditId) { const x = S.sched.find(v => v.id === scEditId); if (x) Object.assign(x, base, {d:d.d}); }
+  else if (d.rep === "weekly") {
+    if (!D.test(d.until) || d.until < d.d) { toast("Укажите дату «Повторять до» не раньше даты занятия"); return; }
+    const days = d.days.length ? d.days : [parseIso(d.d).getDay()], ser = "r" + Date.now().toString(36), end = d.until > shiftIso(d.d, 364) ? shiftIso(d.d, 364) : d.until; let n = 0;
+    for (let x = d.d; x <= end && n < 120; x = shiftIso(x, 1)) if (days.indexOf(parseIso(x).getDay()) >= 0) { S.sched.push(Object.assign({id:nid(), d:x, ser}, base)); n++; }
+    if (!n) { toast("В выбранном периоде нет подходящих дней"); return; }
+    toast("Добавлено занятий: " + n);
+  } else { S.sched.push(Object.assign({id:nid(), d:d.d, ser:""}, base)); toast("Занятие добавлено"); }
+  save(); scMode = "list"; scEditId = null; scMon = weekMon(d.d); renderSched(); window.scrollTo(0, 0);
+}
+function schedInput(e) {
+  const el = e.target; if (scMode !== "form" || !scDraft) return;
+  const m = {"sc-ty":"ty", "sc-d":"d", "sc-t":"t", "sc-until":"until", "sc-amt":"amt", "sc-note":"note"}[el.id]; if (m) scDraft[m] = el.value;
+}
+function schedChange(e) {
+  const el = e.target;
+  if (el.id === "sc-aid" && scDraft) scDraft.aid = el.value;
+  else if (el.id === "sc-d" && scDraft && !scEditId && scDraft.rep === "weekly") { scDraft.d = el.value; if (scDraft.days.length <= 1) scDraft.days = [parseIso(el.value).getDay()]; }
+}
+function schedClick(e) {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.scw) { scMon = shiftIso(scMon, 7 * +t.dataset.scw); renderSched(); return; }
+  if (t.dataset.scc !== undefined) { scChild = t.dataset.scc; renderSched(); return; }
+  if (t.id === "sc-new") { scMode = "form"; scEditId = null; scDraft = newSDraft(); renderSched(); window.scrollTo(0, 0); return; }
+  if (t.dataset.scpay) { const x = S.sched.find(v => v.id === t.dataset.scpay); if (x) { x.paid = !x.paid; save(); renderSched(); toast(x.paid ? "Отмечено: оплачено" : "Оплата снята"); } return; }
+  if (t.dataset.scedit) { const x = S.sched.find(v => v.id === t.dataset.scedit); if (!x) return; scEditId = x.id; scMode = "form"; scDraft = {aid:x.aid, ty:x.ty, d:x.d, t:x.t, rep:"once", days:[], until:x.d, pay:x.pay, amt:x.pay === "extra" ? String(x.amt) : "", paid:!!x.paid, note:x.note || "", ser:x.ser || ""}; renderSched(); window.scrollTo(0, 0); return; }
+  if (scMode !== "form" || !scDraft) return;
+  if (t.id === "sc-cancel") { scMode = "list"; scEditId = null; renderSched(); return; }
+  if (t.id === "sc-save") { schedSave(); return; }
+  if (t.dataset.screp) { scDraft.rep = t.dataset.screp; if (scDraft.rep === "weekly") scDraft.days = [parseIso(scDraft.d).getDay()]; renderSched(); return; }
+  if (t.dataset.scwd !== undefined) { const w = +t.dataset.scwd, i = scDraft.days.indexOf(w); if (i >= 0) scDraft.days.splice(i, 1); else scDraft.days.push(w); t.setAttribute("aria-pressed", i < 0); return; }
+  if (t.dataset.scpay2) { scDraft.pay = t.dataset.scpay2; renderSched(); return; }
+  if (t.dataset.scpaid !== undefined) { scDraft.paid = t.dataset.scpaid === "true"; renderSched(); return; }
+  if (t.id === "sc-del") { if (confirm("Удалить это занятие?")) { S.sched = S.sched.filter(x => x.id !== scEditId); save(); scMode = "list"; scEditId = null; renderSched(); toast("Занятие удалено"); } return; }
+  if (t.id === "sc-delser") { if (confirm("Удалить это и все следующие занятия серии?")) { const x = S.sched.find(v => v.id === scEditId); if (x) { const ser = x.ser, d0 = x.d; S.sched = S.sched.filter(v => !(v.ser === ser && v.d >= d0)); save(); } scMode = "list"; scEditId = null; renderSched(); toast("Занятия удалены"); } }
+}
+$("sc-body").addEventListener("input", schedInput); $("sc-body").addEventListener("change", schedChange); $("sc-body").addEventListener("click", schedClick);
+
 function initGameUI() {
+  if (IS_TEAM) return;
   document.querySelectorAll(".brand").forEach(b => {
     if (b.closest("#v-game")) return;
     const g = document.createElement("button"); g.type = "button"; g.className = "gbtn"; g.setAttribute("aria-label", "Пазл недели");
     g.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v2.5a1.8 1.8 0 1 0 3.6 0V3H21v6h-2.5a1.8 1.8 0 1 0 0 3.6H21V18h-4.4v-2.5a1.8 1.8 0 1 0-3.6 0V18H6v-4.5a1.8 1.8 0 1 1 0-3.6V6H9z"/></svg><span class="gb-t">0/4</span>`;
+    const cb = document.createElement("button"); cb.type = "button"; cb.className = "cbtn"; cb.setAttribute("aria-label", "Оценка тренера");
+    cb.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span class="cb-n" hidden></span>`;
+    cb.addEventListener("click", showCoach); b.appendChild(cb);
     g.addEventListener("click", showGame); b.appendChild(g);
   });
   updateGameBadge();
@@ -2394,15 +3082,15 @@ function initGameUI() {
 let tt;
 function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2600); }
 document.querySelectorAll("nav button").forEach(b => b.addEventListener("click", () => {
-  const t = b.dataset.tab; gmPrevTab = t; $("v-game").hidden = true;
+  const t = b.dataset.tab; gmPrevTab = t; $("v-game").hidden = true; $("v-coach").hidden = true; $("v-team").hidden = t !== "team"; $("v-sched").hidden = t !== "sched";
   $("v-train").hidden = t !== "train"; $("v-rec").hidden = t !== "rec"; $("v-abs").hidden = t !== "abs"; $("v-plan").hidden = t !== "plan"; $("v-body").hidden = t !== "body"; $("v-media").hidden = t !== "media";
   document.querySelectorAll("nav button").forEach(x => x.removeAttribute("aria-current"));
   b.setAttribute("aria-current", "page");
   window.scrollTo(0, 0);
-  if (t === "rec") renderRec(); else if (t === "abs") { absEdit = false; absDate = iso(new Date()); renderAbs(); } else if (t === "body") { bSel = null; renderBody(); } else if (t === "media") { mEdit = null; mTypeAuto = true; mType = "link"; renderMedia(); } else if (t === "plan") { pMode = "view"; pDate = iso(new Date()); libEdit = null; renderPlan(); } else renderTrain();
+  if (t === "team") { teamMode = "list"; teamAid = null; renderTeam(); } else if (t === "sched") { scMode = "list"; renderSched(); } else if (t === "rec") renderRec(); else if (t === "abs") { absEdit = false; absDate = iso(new Date()); renderAbs(); } else if (t === "body") { bSel = null; renderBody(); } else if (t === "media") { mEdit = null; mTypeAuto = true; mType = "link"; renderMedia(); } else if (t === "plan") { pMode = "view"; pDate = iso(new Date()); libEdit = null; renderPlan(); } else renderTrain();
 }));
 
-renderProfileUI(); renderTrain(); renderRec(); renderAbs(); renderPlan(); readIncoming(); initGameUI();
+renderProfileUI(); renderTrain(); renderRec(); renderAbs(); renderPlan(); readIncoming(); initGameUI(); initRole();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 </script>
