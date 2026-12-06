@@ -640,6 +640,7 @@ function fixAbs(o) {
   if (!o.adone || typeof o.adone !== "object" || Array.isArray(o.adone)) o.adone = {};
   if (!Array.isArray(o.sched)) o.sched = [];
   o.sched = o.sched.filter(x => x && typeof x.id === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.d) && /^\d{2}:\d{2}$/.test(x.t) && (x.pay === "sub" || x.pay === "extra"));
+  o.sched.forEach(x => { x.dur = x.dur > 0 ? Math.round(x.dur) : 60; });
   if (!o.coach || typeof o.coach !== "object" || Array.isArray(o.coach)) o.coach = {};
   if (!Array.isArray(o.coach.items)) o.coach.items = [];
   if (!o.coach.done || typeof o.coach.done !== "object" || Array.isArray(o.coach.done)) o.coach.done = {};
@@ -2968,9 +2969,12 @@ const money = n => (Math.round((+n || 0) * 100) / 100).toLocaleString("ru-RU") +
 const WD7 = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
 const dayLabel = d => WD7[(parseIso(d).getDay() + 6) % 7] + " " + fmt(parseIso(d));
 function schedIn(from, to) { return S.sched.filter(x => x.d >= from && x.d <= to && (!scChild || x.aid === scChild)).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : a.t < b.t ? -1 : a.t > b.t ? 1 : 0); }
+const durOf = x => x.dur > 0 ? x.dur : 60;
+const endT = x => { const m = parseInt(x.t.slice(0, 2), 10) * 60 + parseInt(x.t.slice(3), 10) + durOf(x); return pad(Math.floor(m / 60) % 24) + ":" + pad(m % 60); };
+const fmtDur = m => m < 60 ? m + " мин" : m % 60 === 0 ? (m / 60) + " ч" : Math.floor(m / 60) + " ч " + (m % 60) + " мин";
 function schedSum(list) {
   const ex = list.filter(x => x.pay === "extra");
-  return {n:list.length, sub:list.length - ex.length, ex:ex.length, total:ex.reduce((a, x) => a + (+x.amt || 0), 0), unpaid:ex.filter(x => !x.paid).reduce((a, x) => a + (+x.amt || 0), 0), unpaidN:ex.filter(x => !x.paid).length};
+  return {n:list.length, mins:list.reduce((a, x) => a + durOf(x), 0), sub:list.length - ex.length, ex:ex.length, total:ex.reduce((a, x) => a + (+x.amt || 0), 0), unpaid:ex.filter(x => !x.paid).reduce((a, x) => a + (+x.amt || 0), 0), unpaidN:ex.filter(x => !x.paid).length};
 }
 function renderSched() {
   const kids = S.team.athletes;
@@ -2981,7 +2985,7 @@ function renderSched() {
   $("sc-sub").textContent = all.unpaidN ? "не оплачено: " + money(all.unpaid) : "";
   let h = tabs + `<div class="sc-wk"><button type="button" data-scw="-1" aria-label="Предыдущая неделя">‹</button><b class="num">${fmt(parseIso(scMon))} – ${fmt(parseIso(sun))}</b><button type="button" data-scw="1" aria-label="Следующая неделя">›</button></div>`;
   if (kids.length > 1 || scChild) h += `<div class="dchips" style="margin-bottom:10px;grid-template-columns:repeat(${Math.min(kids.length + 1, 4)},1fr)"><button type="button" class="daychip" data-scc="" aria-pressed="${!scChild}">Все</button>${kids.map(a => `<button type="button" class="daychip" data-scc="${a.id}" aria-pressed="${scChild === a.id}">${esc(a.name)}</button>`).join("")}</div>`;
-  h += `<div class="card"><h3>Неделя</h3><div class="sumgrid" style="margin-top:0"><div><small>Занятий</small><b>${sw.n}</b></div><div><small>Абонемент / доп</small><b>${sw.sub} / ${sw.ex}</b></div><div><small>Доп за неделю</small><b>${money(sw.total)}</b></div><div><small>Не оплачено</small><b class="${sw.unpaid ? "down" : ""}">${money(sw.unpaid)}</b></div></div>${all.unpaidN ? `<p class="note" style="margin:8px 0 0">Всего неоплаченных доп. занятий${scChild ? " у «" + esc(childName(scChild)) + "»" : ""}: ${all.unpaidN} на ${money(all.unpaid)}</p>` : ""}</div>`;
+  h += `<div class="card"><h3>Неделя</h3><div class="sumgrid" style="margin-top:0"><div><small>Занятий</small><b>${sw.n}</b><small>${fmtDur(sw.mins)}</small></div><div><small>Абонемент / доп</small><b>${sw.sub} / ${sw.ex}</b></div><div><small>Доп за неделю</small><b>${money(sw.total)}</b></div><div><small>Не оплачено</small><b class="${sw.unpaid ? "down" : ""}">${money(sw.unpaid)}</b></div></div>${all.unpaidN ? `<p class="note" style="margin:8px 0 0">Всего неоплаченных доп. занятий${scChild ? " у «" + esc(childName(scChild)) + "»" : ""}: ${all.unpaidN} на ${money(all.unpaid)}</p>` : ""}</div>`;
   h += `<div class="actions" style="margin:0 0 10px"><button class="btn primary wide" type="button" id="sc-new">＋ Занятие</button></div>`;
   if (!kids.length) h += `<div class="restcard"><b>Сначала добавьте детей</b>Откройте вкладку «Дети» и добавьте ребёнка.</div>`;
   else if (!wk.length) h += `<div class="restcard"><b>На эту неделю занятий нет</b>Нажмите «＋ Занятие», чтобы добавить.</div>`;
@@ -2989,7 +2993,7 @@ function renderSched() {
     let last = "";
     wk.forEach(x => {
       if (x.d !== last) { if (last) h += `</ul>`; h += `<h3 class="bh2"><span>${dayLabel(x.d)}</span></h3><ul class="plain">`; last = x.d; }
-      h += `<li class="card"><div class="sc-top"><span class="sc-time">${x.t}</span><div style="flex:1"><b>${esc(x.ty)}</b><div class="note" style="margin:0">${esc(childName(x.aid))}${x.note ? ", " + esc(x.note) : ""}</div></div></div>
+      h += `<li class="card"><div class="sc-top"><span class="sc-time">${x.t}</span><div style="flex:1"><b>${esc(x.ty)}</b><div class="note" style="margin:0">${esc(childName(x.aid))}, ${fmtDur(durOf(x))}, до ${endT(x)}${x.note ? ", " + esc(x.note) : ""}</div></div></div>
         <div class="actions" style="margin-top:10px;align-items:center">${x.pay === "sub" ? `<span class="pill2 pay-sub">Абонемент</span>` : `<span class="pill2 ${x.paid ? "pay-paid" : "pay-unpaid"}">Доп ${money(x.amt)}: ${x.paid ? "оплачено" : "не оплачено"}</span><button class="btn ${x.paid ? "" : "primary"}" type="button" data-scpay="${x.id}" style="min-height:44px;margin-left:auto">${x.paid ? "Снять оплату" : "Отметить оплаченным"}</button>`}<button class="btn" type="button" data-scedit="${x.id}" style="min-height:44px;${x.pay === "sub" ? "margin-left:auto" : ""}" aria-label="Изменить занятие">✎</button></div></li>`;
     });
     if (last) h += `</ul>`;
@@ -3009,7 +3013,7 @@ function payByChild(list) {
   list.forEach(x => { const c = m[x.aid] = m[x.aid] || {aid:x.aid, n:0, sub:0, ex:0, paid:0, unpaid:0, paidN:0, unpaidN:0}; c.n++; if (x.pay === "sub") c.sub++; else { c.ex++; if (x.paid) { c.paid += x.amt; c.paidN++; } else { c.unpaid += x.amt; c.unpaidN++; } } });
   return Object.keys(m).map(k => m[k]).sort((a, b) => childName(a.aid).localeCompare(childName(b.aid), "ru"));
 }
-const payLine = x => dayLabel(x.d) + " " + x.t + ", " + childName(x.aid) + ", " + x.ty + " — " + money(x.amt);
+const payLine = x => dayLabel(x.d) + " " + x.t + "–" + endT(x) + ", " + childName(x.aid) + ", " + x.ty + " — " + money(x.amt);
 function payText(f, t, list) {
   const sm = schedSum(list), paid = sm.total - sm.unpaid, paidN = sm.ex - sm.unpaidN, by = payByChild(list);
   let r = "Отчёт по оплате занятий\n" + isoRu(f) + " – " + isoRu(t) + (scChild ? "\nРебёнок: " + childName(scChild) : "") + "\n\nЗанятий: " + sm.n + " (абонемент " + sm.sub + ", доп " + sm.ex + ")\nДоп. занятия: " + money(sm.total) + "\nОплачено: " + money(paid) + " (" + paidN + ")\nНе оплачено: " + money(sm.unpaid) + " (" + sm.unpaidN + ")\n";
@@ -3019,7 +3023,7 @@ function payText(f, t, list) {
 }
 function payCsv(list) {
   const q = v => '"' + String(v).replace(/"/g, '""') + '"';
-  const rows = [["Дата", "Время", "Ребёнок", "Тип тренировки", "Оплата", "Сумма", "Статус"]].concat(list.map(x => [isoRu(x.d), x.t, childName(x.aid), x.ty, x.pay === "sub" ? "Абонемент" : "Доп", x.pay === "extra" ? String(x.amt).replace(".", ",") : "", x.pay === "extra" ? (x.paid ? "Оплачено" : "Не оплачено") : ""]));
+  const rows = [["Дата", "Время начала", "Длительность, мин", "Ребёнок", "Тип тренировки", "Оплата", "Сумма", "Статус"]].concat(list.map(x => [isoRu(x.d), x.t, String(durOf(x)), childName(x.aid), x.ty, x.pay === "sub" ? "Абонемент" : "Доп", x.pay === "extra" ? String(x.amt).replace(".", ",") : "", x.pay === "extra" ? (x.paid ? "Оплачено" : "Не оплачено") : ""]));
   return "\ufeff" + rows.map(r => r.map(q).join(";")).join("\r\n");
 }
 function payReportHtml() {
@@ -3027,18 +3031,18 @@ function payReportHtml() {
   let h = `<div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px">${[["week", "Неделя"], ["month", "Месяц"], ["prev", "Прошлый"], ["custom", "Свой"]].map(([k, l]) => `<button type="button" data-prp="${k}" class="${prPeriod === k ? "sel" : ""}" style="min-height:44px"><b style="font-size:14px">${l}</b></button>`).join("")}</div>`;
   if (prPeriod === "custom") h += `<div class="ed-row" style="grid-template-columns:1fr 1fr;margin-bottom:10px"><div><label for="pr-f" style="color:#fff">С</label><input type="date" id="pr-f" value="${f}"></div><div><label for="pr-t" style="color:#fff">По</label><input type="date" id="pr-t" value="${t}"></div></div>`;
   if (kids.length > 1 || scChild) h += `<div class="dchips" style="margin-bottom:10px;grid-template-columns:repeat(${Math.min(kids.length + 1, 4)},1fr)"><button type="button" class="daychip" data-scc="" aria-pressed="${!scChild}">Все</button>${kids.map(a => `<button type="button" class="daychip" data-scc="${a.id}" aria-pressed="${scChild === a.id}">${esc(a.name)}</button>`).join("")}</div>`;
-  h += `<div class="card"><h3>${isoRu(f)} – ${isoRu(t)}</h3><div class="sumgrid" style="margin-top:0"><div><small>Занятий</small><b>${sm.n}</b></div><div><small>Абонемент / доп</small><b>${sm.sub} / ${sm.ex}</b></div><div><small>Оплачено${sm.ex ? " (" + paidN + ")" : ""}</small><b class="${paid ? "up" : ""}">${money(paid)}</b></div><div><small>Не оплачено${sm.ex ? " (" + sm.unpaidN + ")" : ""}</small><b class="${sm.unpaid ? "down" : ""}">${money(sm.unpaid)}</b></div></div><p class="note" style="margin:8px 0 0">Доп. занятий на сумму ${money(sm.total)}. Занятия по абонементу в сумму не входят.</p></div>`;
+  h += `<div class="card"><h3>${isoRu(f)} – ${isoRu(t)}</h3><div class="sumgrid" style="margin-top:0"><div><small>Занятий</small><b>${sm.n}</b><small>${fmtDur(sm.mins)}</small></div><div><small>Абонемент / доп</small><b>${sm.sub} / ${sm.ex}</b></div><div><small>Оплачено${sm.ex ? " (" + paidN + ")" : ""}</small><b class="${paid ? "up" : ""}">${money(paid)}</b></div><div><small>Не оплачено${sm.ex ? " (" + sm.unpaidN + ")" : ""}</small><b class="${sm.unpaid ? "down" : ""}">${money(sm.unpaid)}</b></div></div><p class="note" style="margin:8px 0 0">Доп. занятий на сумму ${money(sm.total)}. Занятия по абонементу в сумму не входят.</p></div>`;
   if (!list.length) return h + `<div class="restcard"><b>За этот период занятий нет</b>Добавьте занятия на вкладке «Расписание».</div>`;
   if (!scChild && by.length > 1) h += `<div class="card"><h3>По детям</h3><ul class="hist">${by.map(c => `<li><span class="t"><b>${esc(childName(c.aid))}</b><br><span class="note" style="margin:0">занятий ${c.n}, доп ${c.ex}</span></span><span class="q" style="text-align:right"><span class="up">${money(c.paid)}</span><br><span class="${c.unpaid ? "down" : "flat"}">${money(c.unpaid)}</span></span></li>`).join("")}</ul><p class="note">Зелёным: оплачено, красным: не оплачено.</p></div>`;
   const un = list.filter(x => x.pay === "extra" && !x.paid), pd = list.filter(x => x.pay === "extra" && x.paid);
-  if (un.length) h += `<div class="card"><h3>Не оплачено: ${money(sm.unpaid)}</h3><ul class="hist">${un.map(x => `<li><span class="t">${dayLabel(x.d)} ${x.t}<br><span class="note" style="margin:0">${esc(childName(x.aid))}, ${esc(x.ty)}</span></span><span class="q down" style="white-space:nowrap">${money(x.amt)}</span><button class="btn primary" type="button" data-prpay="${x.id}" style="min-height:44px;padding:0 12px">Оплачено</button></li>`).join("")}</ul><div class="actions"><button class="btn wide" type="button" id="pr-payall">Отметить все оплаченными</button></div></div>`;
-  if (pd.length) h += `<div class="card"><h3>Оплачено: ${money(paid)}</h3><ul class="hist">${pd.map(x => `<li><span class="t">${dayLabel(x.d)} ${x.t}<br><span class="note" style="margin:0">${esc(childName(x.aid))}, ${esc(x.ty)}</span></span><span class="q up" style="white-space:nowrap">${money(x.amt)}</span><button class="x" type="button" data-prpay="${x.id}" aria-label="Снять отметку об оплате">↶</button></li>`).join("")}</ul></div>`;
+  if (un.length) h += `<div class="card"><h3>Не оплачено: ${money(sm.unpaid)}</h3><ul class="hist">${un.map(x => `<li><span class="t">${dayLabel(x.d)} ${x.t}–${endT(x)}<br><span class="note" style="margin:0">${esc(childName(x.aid))}, ${esc(x.ty)}</span></span><span class="q down" style="white-space:nowrap">${money(x.amt)}</span><button class="btn primary" type="button" data-prpay="${x.id}" style="min-height:44px;padding:0 12px">Оплачено</button></li>`).join("")}</ul><div class="actions"><button class="btn wide" type="button" id="pr-payall">Отметить все оплаченными</button></div></div>`;
+  if (pd.length) h += `<div class="card"><h3>Оплачено: ${money(paid)}</h3><ul class="hist">${pd.map(x => `<li><span class="t">${dayLabel(x.d)} ${x.t}–${endT(x)}<br><span class="note" style="margin:0">${esc(childName(x.aid))}, ${esc(x.ty)}</span></span><span class="q up" style="white-space:nowrap">${money(x.amt)}</span><button class="x" type="button" data-prpay="${x.id}" aria-label="Снять отметку об оплате">↶</button></li>`).join("")}</ul></div>`;
   return h + `<div class="actions"><button class="btn primary wide" type="button" id="pr-share">Отправить отчёт</button><button class="btn wide" type="button" id="pr-copy">Скопировать</button></div><div class="actions"><button class="btn wide" type="button" id="pr-csv">Сохранить таблицу (CSV)</button></div>`;
 }
 
 function newSDraft() {
   const d = iso(new Date());
-  return {aid:scChild || (S.team.athletes[0] ? S.team.athletes[0].id : ""), ty:"", d, t:"18:00", rep:"once", days:[(parseIso(d).getDay())], until:shiftIso(d, 27), pay:"sub", amt:"", paid:false, note:"", ser:""};
+  return {aid:scChild || (S.team.athletes[0] ? S.team.athletes[0].id : ""), ty:"", d, t:"18:00", dur:"60", rep:"once", days:[(parseIso(d).getDay())], until:shiftIso(d, 27), pay:"sub", amt:"", paid:false, note:"", ser:""};
 }
 function schedFormHtml() {
   const d = scDraft, kids = S.team.athletes, types = Array.from(new Set(S.sched.map(x => x.ty).concat(["Групповая тренировка", "Индивидуальная тренировка", "ОФП", "Растяжка", "Хореография", "Лёд"])));
@@ -3047,7 +3051,9 @@ function schedFormHtml() {
   let h = `<div class="card"><h3>${scEditId ? "Изменить занятие" : "Новое занятие"}</h3>
     <label for="sc-aid" style="margin-top:0">Ребёнок</label><select id="sc-aid">${kids.map(a => `<option value="${a.id}"${d.aid === a.id ? " selected" : ""}>${esc(a.name)}</option>`).join("")}</select>
     <label for="sc-ty">Тип тренировки</label><input type="text" id="sc-ty" list="sc-types" maxlength="40" value="${esc(d.ty)}" placeholder="например: групповая, лёд"><datalist id="sc-types">${types.map(t => `<option value="${esc(t)}">`).join("")}</datalist>
-    <div class="ed-row" style="grid-template-columns:1fr 1fr"><div><label for="sc-d">Дата</label><input type="date" id="sc-d" value="${esc(d.d)}"></div><div><label for="sc-t">Время</label><input type="time" id="sc-t" value="${esc(d.t)}"></div></div>`;
+    <div class="ed-row" style="grid-template-columns:1fr 1fr"><div><label for="sc-d">Дата</label><input type="date" id="sc-d" value="${esc(d.d)}"></div><div><label for="sc-t">Время начала</label><input type="time" id="sc-t" value="${esc(d.t)}"></div></div>
+    <label for="sc-dur">Продолжительность, мин</label><input type="number" id="sc-dur" inputmode="numeric" min="5" max="600" step="5" value="${esc(d.dur)}">
+    <div class="dchips" role="group" aria-label="Быстрый выбор" style="grid-template-columns:repeat(5,1fr);margin-top:8px">${[30, 45, 60, 90, 120].map(m => `<button type="button" class="daychip" data-scdur="${m}" aria-pressed="${+d.dur === m}">${m}</button>`).join("")}</div>`;
   if (!scEditId) {
     h += `<label>Повтор</label><div class="seg two">${[["once", "Один раз"], ["weekly", "Каждую неделю"]].map(([k, l]) => `<button type="button" data-screp="${k}" class="${d.rep === k ? "sel" : ""}" style="min-height:48px"><b style="font-size:15px">${l}</b></button>`).join("")}</div>`;
     if (d.rep === "weekly") h += `<label>Дни недели</label><div class="dchips" role="group">${order.map(w => `<button type="button" class="daychip" data-scwd="${w}" aria-pressed="${d.days.indexOf(w) >= 0}">${WD7[(w + 6) % 7]}</button>`).join("")}</div><label for="sc-until">Повторять до</label><input type="date" id="sc-until" value="${esc(d.until)}">`;
@@ -3066,7 +3072,8 @@ function schedSave() {
   if (!D.test(d.d)) { toast("Укажите дату"); return; }
   if (!/^\d{2}:\d{2}$/.test(d.t)) { toast("Укажите время"); return; }
   let amt = 0; if (d.pay === "extra") { amt = parseFloat(String(d.amt).replace(",", ".")); if (!(amt >= 0) || d.amt === "") { toast("Укажите сумму доп. занятия"); return; } }
-  const base = {aid:d.aid, ty:d.ty.trim().slice(0, 40), t:d.t, pay:d.pay, amt:d.pay === "extra" ? amt : 0, paid:d.pay === "extra" ? !!d.paid : false, note:d.note.trim().slice(0, 80)};
+  const dur = Math.round(+d.dur); if (!(dur >= 5 && dur <= 600)) { toast("Продолжительность должна быть от 5 до 600 минут"); return; }
+  const base = {aid:d.aid, ty:d.ty.trim().slice(0, 40), t:d.t, dur, pay:d.pay, amt:d.pay === "extra" ? amt : 0, paid:d.pay === "extra" ? !!d.paid : false, note:d.note.trim().slice(0, 80)};
   const nid = () => "z" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   if (scEditId) { const x = S.sched.find(v => v.id === scEditId); if (x) Object.assign(x, base, {d:d.d}); }
   else if (d.rep === "weekly") {
@@ -3080,7 +3087,7 @@ function schedSave() {
 }
 function schedInput(e) {
   const el = e.target; if (scMode !== "form" || !scDraft) return;
-  const m = {"sc-ty":"ty", "sc-d":"d", "sc-t":"t", "sc-until":"until", "sc-amt":"amt", "sc-note":"note"}[el.id]; if (m) scDraft[m] = el.value;
+  const m = {"sc-ty":"ty", "sc-d":"d", "sc-t":"t", "sc-dur":"dur", "sc-until":"until", "sc-amt":"amt", "sc-note":"note"}[el.id]; if (m) scDraft[m] = el.value;
 }
 function schedChange(e) {
   const el = e.target;
@@ -3108,10 +3115,11 @@ function schedClick(e) {
   if (t.dataset.scc !== undefined) { scChild = t.dataset.scc; renderSched(); return; }
   if (t.id === "sc-new") { scMode = "form"; scEditId = null; scDraft = newSDraft(); renderSched(); window.scrollTo(0, 0); return; }
   if (t.dataset.scpay) { const x = S.sched.find(v => v.id === t.dataset.scpay); if (x) { x.paid = !x.paid; save(); renderSched(); toast(x.paid ? "Отмечено: оплачено" : "Оплата снята"); } return; }
-  if (t.dataset.scedit) { const x = S.sched.find(v => v.id === t.dataset.scedit); if (!x) return; scEditId = x.id; scMode = "form"; scDraft = {aid:x.aid, ty:x.ty, d:x.d, t:x.t, rep:"once", days:[], until:x.d, pay:x.pay, amt:x.pay === "extra" ? String(x.amt) : "", paid:!!x.paid, note:x.note || "", ser:x.ser || ""}; renderSched(); window.scrollTo(0, 0); return; }
+  if (t.dataset.scedit) { const x = S.sched.find(v => v.id === t.dataset.scedit); if (!x) return; scEditId = x.id; scMode = "form"; scDraft = {aid:x.aid, ty:x.ty, d:x.d, t:x.t, dur:String(durOf(x)), rep:"once", days:[], until:x.d, pay:x.pay, amt:x.pay === "extra" ? String(x.amt) : "", paid:!!x.paid, note:x.note || "", ser:x.ser || ""}; renderSched(); window.scrollTo(0, 0); return; }
   if (scMode !== "form" || !scDraft) return;
   if (t.id === "sc-cancel") { scMode = "list"; scEditId = null; renderSched(); return; }
   if (t.id === "sc-save") { schedSave(); return; }
+  if (t.dataset.scdur) { scDraft.dur = t.dataset.scdur; renderSched(); return; }
   if (t.dataset.screp) { scDraft.rep = t.dataset.screp; if (scDraft.rep === "weekly") scDraft.days = [parseIso(scDraft.d).getDay()]; renderSched(); return; }
   if (t.dataset.scwd !== undefined) { const w = +t.dataset.scwd, i = scDraft.days.indexOf(w); if (i >= 0) scDraft.days.splice(i, 1); else scDraft.days.push(w); t.setAttribute("aria-pressed", i < 0); return; }
   if (t.dataset.scpay2) { scDraft.pay = t.dataset.scpay2; renderSched(); return; }
