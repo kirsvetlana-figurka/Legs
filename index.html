@@ -1719,7 +1719,7 @@ function validatePack(o) {
   days.sort((a, b) => a[0] < b[0] ? -1 : 1);
   return {id:String(o.i || "").slice(0, 12), days};
 }
-function closeModal() { $("modal").classList.remove("show"); incoming = null; incomingProg = null; }
+function closeModal() { $("modal").classList.remove("show"); incoming = null; incomingProg = null; const mv = $("mv-video"); if (mv) mv.pause(); if (typeof mvUrl !== "undefined" && mvUrl) { URL.revokeObjectURL(mvUrl); mvUrl = null; } }
 function showIncoming() {
   const inc = incoming, cnt = inc.days.reduce((a, d) => a + d[1].length, 0);
   const seen = inc.id && S.imp.indexOf(inc.id) >= 0;
@@ -1760,7 +1760,7 @@ function applyIncoming(mode) {
 $("modal-body").addEventListener("click", e => {
   const id = e.target.id;
   if (id && id.indexOf("tm-") === 0 && tm) { tmClick(id); return; }
-  if (id === "as-ok") applyAssign(); else if (id === "as-cancel") { closeModal(); aIncoming = null; }
+  if (id === "mv-close") closeModal(); else if (id === "as-ok") applyAssign(); else if (id === "as-cancel") { closeModal(); aIncoming = null; }
   else if (id === "rp-ok") applyReport(); else if (id === "rp-cancel") { closeModal(); rIncoming = null; }
   else if (id === "gr-ok") applyGrade(); else if (id === "gr-cancel") { closeModal(); gIncoming = null; }
   else if (id === "cp-add") applyProg("add"); else if (id === "cp-upd") applyProg("upd"); else if (id === "cp-copy") applyProg("copy"); else if (id === "cp-cancel") closeModal();
@@ -2112,6 +2112,24 @@ $("b-main").addEventListener("submit", e => {
 });
 
 /* ---------- Библиотека ссылок ---------- */
+/* --- видео с телефона: файл хранится в IndexedDB на этом устройстве --- */
+function vdb() { return new Promise((res, rej) => { const r = indexedDB.open("legs-media", 1); r.onupgradeneeded = () => r.result.createObjectStore("vid", {keyPath:"id"}); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function vdbPut(id, blob, meta) { try { const db = await vdb(); return await new Promise(res => { const tx = db.transaction("vid", "readwrite"); tx.objectStore("vid").put(Object.assign({id, blob}, meta)); tx.oncomplete = () => res(true); tx.onerror = () => res(false); tx.onabort = () => res(false); }); } catch (e) { return false; } }
+async function vdbGet(id) { try { const db = await vdb(); return await new Promise(res => { const q = db.transaction("vid").objectStore("vid").get(id); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } }
+async function vdbDel(id) { try { const db = await vdb(); db.transaction("vid", "readwrite").objectStore("vid").delete(id); } catch (e) {} }
+const fmtMB = b => b >= 1048576 ? (b / 1048576).toFixed(b >= 10485760 ? 0 : 1).replace(".", ",") + " МБ" : Math.max(1, Math.round(b / 1024)) + " КБ";
+const fmtClock = sec => { sec = Math.round(sec); return Math.floor(sec / 60) + ":" + pad(sec % 60); };
+// кадр-обложка и длительность; при неудаче вернёт пустые значения
+function videoInfo(blob) {
+  return new Promise(res => {
+    const url = URL.createObjectURL(blob), v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "metadata"; v.src = url;
+    let fin = false; const done = d => { if (fin) return; fin = true; clearTimeout(tm); URL.revokeObjectURL(url); res(d); }, tm = setTimeout(() => done({poster:"", dur:Math.round(v.duration) || 0}), 7000);
+    v.onloadeddata = () => { try { v.currentTime = Math.min(1, (v.duration || 2) / 2); } catch (e) { done({poster:"", dur:Math.round(v.duration) || 0}); } };
+    v.onseeked = () => { try { const c = document.createElement("canvas"), k = Math.min(1, 220 / Math.max(v.videoWidth, v.videoHeight)); c.width = Math.max(1, Math.round(v.videoWidth * k)); c.height = Math.max(1, Math.round(v.videoHeight * k)); c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); done({poster:c.toDataURL("image/jpeg", 0.6), dur:Math.round(v.duration) || 0}); } catch (e) { done({poster:"", dur:Math.round(v.duration) || 0}); } };
+    v.onerror = () => done({poster:"", dur:0});
+  });
+}
+let mFile = null, mvUrl = null;
 let mFilter = "all", mQuery = "", mEdit = null, mType = "link", mTypeAuto = true;
 const MT = {video:"Видео", photo:"Фото", link:"Ссылка"}, MI = {video:"▶", photo:"🖼", link:"🔗"};
 function guessType(u) {
@@ -2132,8 +2150,9 @@ function renderMedia() {
   if (e && mTypeAuto) { mType = e.t; mTypeAuto = false; }
   $("m-total").textContent = S.media.length ? "материалов: " + S.media.length : "";
   const names = Array.from(new Set(S.lib.map(x => x.n)));
-  let h = `<form class="card" id="m-form" novalidate><h3>${e ? "Изменить материал" : "Добавить ссылку"}</h3>
-    <label for="m-url" style="margin-top:0">Ссылка</label><input type="text" id="m-url" inputmode="url" autocapitalize="off" autocomplete="off" value="${e ? esc(e.url) : ""}" placeholder="https://...">
+  const isLoc = !!(e && e.local);
+  let h = `<form class="card" id="m-form" novalidate><h3>${e ? "Изменить материал" : "Добавить ссылку или видео"}</h3>
+    ${isLoc ? `<p class="note" style="margin-top:0">Видео с телефона: ${esc(e.fname || "")}${e.size ? ", " + fmtMB(e.size) : ""}</p>` : `<label for="m-url" style="margin-top:0">Ссылка</label><input type="text" id="m-url" inputmode="url" autocapitalize="off" autocomplete="off" value="${e ? esc(e.url) : ""}" placeholder="https://...">${e ? "" : `<label>Или видео, сохранённое на телефоне</label><button class="btn" type="button" id="m-pick" style="width:100%">Выбрать видео с телефона</button><input type="file" id="m-file" accept="video/*" hidden><p class="note" id="m-picked" style="margin:6px 0 0">${mFile ? esc(mFile.name) + ", " + fmtMB(mFile.size) : "Файл хранится только на этом телефоне и не входит в копию профиля."}</p>`}`}
     <label for="m-title">Название</label><input type="text" id="m-title" maxlength="80" value="${e ? esc(e.title) : ""}" placeholder="например: Техника планки">
     <label>Тип</label><div class="seg three" id="m-type">${Object.keys(MT).map(k => `<button type="button" data-mt="${k}" class="${mType === k ? "sel" : ""}"><b>${MT[k]}</b></button>`).join("")}</div>
     <label for="m-tag">Упражнение или тема (необязательно)</label><input type="text" id="m-tag" list="m-tags" maxlength="40" value="${e ? esc(e.tag || "") : ""}"><datalist id="m-tags">${names.map(n => `<option value="${esc(n)}">`).join("")}</datalist>
@@ -2149,19 +2168,21 @@ function renderMedia() {
 function mediaList(items) {
   if (!items.length) return `<li class="note">${S.media.length ? "Ничего не найдено." : "Пока пусто. Добавьте первую ссылку выше."}</li>`;
   return items.map(m => {
-    const u = normUrl(m.url), th = thumbUrl(m), host = u ? new URL(u).hostname.replace(/^www\./, "") : "";
+    const u = normUrl(m.url), th = m.poster || thumbUrl(m), host = u ? new URL(u).hostname.replace(/^www\./, "") : "";
     return `<li class="mitem"><div class="mthumb">${th ? `<img src="${esc(th)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : MI[m.t] || "🔗"}</div>
-      <div class="mbody"><b>${esc(m.title)}</b><small>${MT[m.t] || "Ссылка"}${m.tag ? ", " + esc(m.tag) : ""}${host ? ", " + esc(host) : ""}</small>
-      <div class="mact">${u ? `<a class="btn primary" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Открыть</a>` : ""}<button class="btn" type="button" data-medit="${m.id}" aria-label="Изменить">✎</button><button class="btn" type="button" data-mdel="${m.id}" aria-label="Удалить" style="color:var(--red)">✕</button></div></div></li>`;
+      <div class="mbody"><b>${esc(m.title)}</b><small>${MT[m.t] || "Ссылка"}${m.tag ? ", " + esc(m.tag) : ""}${host ? ", " + esc(host) : ""}${m.local ? ", с телефона" + (m.size ? ", " + fmtMB(m.size) : "") + (m.dur ? ", " + fmtClock(m.dur) : "") : ""}</small>
+      <div class="mact">${u ? `<a class="btn primary" href="${esc(u)}" target="_blank" rel="noopener noreferrer">Открыть</a>` : m.local ? `<button class="btn primary" type="button" data-mplay="${m.id}">Смотреть</button>` : ""}<button class="btn" type="button" data-medit="${m.id}" aria-label="Изменить">✎</button><button class="btn" type="button" data-mdel="${m.id}" aria-label="Удалить" style="color:var(--red)">✕</button></div></div></li>`;
   }).join("");
 }
 $("m-main").addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "m-pick") { $("m-file").click(); return; }
+  if (t.dataset.mplay) { const m = S.media.find(x => x.id === +t.dataset.mplay); if (m) playLocal(m); return; }
   if (t.dataset.mt) { mType = t.dataset.mt; mTypeAuto = false; document.querySelectorAll("#m-type button").forEach(b => b.classList.toggle("sel", b === t)); return; }
   if (t.dataset.mf) { mFilter = t.dataset.mf; renderMedia(); return; }
-  if (t.dataset.medit) { mEdit = +t.dataset.medit; mTypeAuto = true; renderMedia(); window.scrollTo(0, 0); return; }
-  if (t.dataset.mdel) { const m = S.media.find(x => x.id === +t.dataset.mdel); if (m && confirm("Удалить «" + m.title + "» из библиотеки?")) { S.media = S.media.filter(x => x.id !== m.id); if (mEdit === m.id) mEdit = null; save(); renderMedia(); } return; }
-  if (t.id === "m-cancel") { mEdit = null; mTypeAuto = true; renderMedia(); }
+  if (t.dataset.medit) { mFile = null; mEdit = +t.dataset.medit; mTypeAuto = true; renderMedia(); window.scrollTo(0, 0); return; }
+  if (t.dataset.mdel) { const m = S.media.find(x => x.id === +t.dataset.mdel); if (m && confirm("Удалить «" + m.title + "» из библиотеки?" + (m.local ? " Видео с телефона будет удалено из приложения, исходный файл останется в галерее." : ""))) { if (m.local) vdbDel(m.vid); S.media = S.media.filter(x => x.id !== m.id); if (mEdit === m.id) mEdit = null; save(); renderMedia(); } return; }
+  if (t.id === "m-cancel") { mEdit = null; mFile = null; mTypeAuto = true; renderMedia(); }
 });
 $("m-main").addEventListener("input", e => {
   if (e.target.id === "m-q") { mQuery = e.target.value; const q = mQuery.trim().toLowerCase(); $("m-list").innerHTML = mediaList(S.media.slice().sort((a, b) => b.id - a.id).filter(m => (mFilter === "all" || m.t === mFilter) && (!q || (m.title + " " + (m.tag || "") + " " + m.url).toLowerCase().indexOf(q) >= 0))); return; }
@@ -2169,8 +2190,35 @@ $("m-main").addEventListener("input", e => {
     const u = normUrl(e.target.value); if (u) { mType = guessType(u); document.querySelectorAll("#m-type button").forEach(b => b.classList.toggle("sel", b.dataset.mt === mType)); }
   }
 });
-$("m-main").addEventListener("submit", e => {
+$("m-main").addEventListener("change", e => {
+  if (e.target.id !== "m-file") return;
+  const f = e.target.files[0]; mFile = f || null;
+  const pk = $("m-picked"); if (pk) pk.textContent = f ? f.name + ", " + fmtMB(f.size) : "Файл хранится только на этом телефоне и не входит в копию профиля.";
+  if (f) { if (!$("m-title").value.trim()) $("m-title").value = f.name.replace(/\.[^.]+$/, ""); mType = "video"; mTypeAuto = false; document.querySelectorAll("#m-type button").forEach(b => b.classList.toggle("sel", b.dataset.mt === "video")); }
+});
+async function saveLocalVideo() {
+  const f = mFile; if (!f) return;
+  if (f.size > 300 * 1048576 && !confirm("Файл большой (" + fmtMB(f.size) + "). Он займёт место на телефоне. Продолжить?")) return;
+  const id = S.media.reduce((m, x) => Math.max(m, x.id), 0) + 1, vid = "v" + Date.now().toString(36);
+  toast("Сохраняю видео…");
+  if (!(await vdbPut(vid, f, {name:f.name, type:f.type, size:f.size}))) { toast("Не удалось сохранить видео: возможно, не хватает места на телефоне"); return; }
+  const info = await videoInfo(f), title = $("m-title").value.trim() || f.name.replace(/\.[^.]+$/, "") || "Видео";
+  S.media.push({id, t:"video", title, url:"", tag:$("m-tag").value.trim().slice(0, 40), local:true, vid, fname:f.name, size:f.size, mime:f.type, dur:info.dur, poster:info.poster, added:iso(new Date())});
+  mFile = null; mType = "link"; mTypeAuto = true; save(); renderMedia(); toast("Видео добавлено в библиотеку");
+}
+async function playLocal(m) {
+  const rec = await vdbGet(m.vid);
+  if (!rec || !rec.blob) { toast("Видео не найдено на этом телефоне: файл не входит в копию профиля"); return; }
+  if (mvUrl) URL.revokeObjectURL(mvUrl);
+  mvUrl = URL.createObjectURL(rec.blob);
+  $("modal-body").innerHTML = `<h3 id="modal-t">${esc(m.title)}</h3><video id="mv-video" src="${mvUrl}" controls playsinline autoplay style="width:100%;border-radius:10px;background:#000"></video><p class="note" id="mv-err" hidden style="color:#8B1A1A">Этот формат видео не поддерживается браузером телефона.</p><button class="btn" id="mv-close" style="margin-top:10px">Закрыть</button>`;
+  $("modal").classList.add("show"); $("mv-video").onerror = () => { $("mv-err").hidden = false; };
+}
+$("m-main").addEventListener("submit", async e => {
   e.preventDefault();
+  const eRec = mEdit != null ? S.media.find(x => x.id === mEdit) : null;
+  if (eRec && eRec.local) { eRec.title = $("m-title").value.trim() || eRec.title; eRec.tag = $("m-tag").value.trim().slice(0, 40); mEdit = null; mTypeAuto = true; save(); renderMedia(); toast("Сохранено"); return; }
+  if (mFile && mEdit == null) { await saveLocalVideo(); return; }
   const url = normUrl($("m-url").value);
   if (!url) { toast("Введите корректную ссылку, например https://..."); $("m-url").focus(); return; }
   let title = $("m-title").value.trim(); if (!title) title = new URL(url).hostname.replace(/^www\./, "");
